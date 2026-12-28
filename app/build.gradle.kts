@@ -13,8 +13,9 @@ val localMapProperties = Properties().apply {
     val local = rootProject.file("local.properties")
     if (local.isFile) local.inputStream().use { load(it) }
 }
-val mapsApiKey = providers.gradleProperty("MAPS_API_KEY").orNull
-    ?: localMapProperties.getProperty("MAPS_API_KEY", "")
+val mapsApiKey = (providers.gradleProperty("MAPS_API_KEY").orNull
+    ?: localMapProperties.getProperty("MAPS_API_KEY", "")).trim()
+val mapsConfigured = mapsApiKey.startsWith("AIza") && mapsApiKey.length > 30
 android {
     namespace = "pk.edu.nfciet.shopease"
     compileSdk = 36
@@ -22,19 +23,20 @@ android {
         applicationId = "pk.edu.nfciet.shopease"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "4.0"
-        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey.ifBlank { "NOT_CONFIGURED" }
-        buildConfigField("boolean", "MAPS_CONFIGURED", (mapsApiKey.isNotBlank() && mapsApiKey != "NOT_CONFIGURED").toString())
+        versionCode = 7
+        versionName = "4.2.1"
+        manifestPlaceholders["MAPS_API_KEY"] = if (mapsConfigured) mapsApiKey else "NOT_CONFIGURED"
+        buildConfigField("boolean", "MAPS_CONFIGURED", mapsConfigured.toString())
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { viewBinding = false; buildConfig = true }
+    buildFeatures { viewBinding = false; buildConfig = true; resValues = true }
 }
 
 dependencies {
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("com.google.android.gms:play-services-maps:20.1.0")
     implementation("com.google.android.gms:play-services-location:21.4.0")
     implementation("androidx.appcompat:appcompat:1.7.1")

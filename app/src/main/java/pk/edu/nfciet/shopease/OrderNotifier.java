@@ -82,6 +82,7 @@ public final class OrderNotifier {
             // An explicit immutable PendingIntent opens the authenticated host (or Login if signed out).
             // Distinct data makes the PendingIntent identity unique to this order; no personal data is displayed.
             Intent open = new Intent(context, ProductListActivity.class)
+                    .putExtra("openOrders",true)
                     .setData(Uri.parse("shopease://order-confirmation/" + Uri.encode(orderId)))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             PendingIntent tap = PendingIntent.getActivity(context, 0, open,

@@ -5,13 +5,14 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import androidx.appcompat.widget.SwitchCompat;
 
 /** Bind local settings actions to the current profile view, and release them on destruction. */
 final class SettingsActions {
     private SettingsActions() { }
     static void bind(View root, Activity activity, Runnable logout) {
-        MaterialSwitch dark = root.findViewById(R.id.swDark);
+        SwitchCompat dark = root.findViewById(R.id.swDark);
+        if(dark==null)return;
         dark.setOnCheckedChangeListener(null);
         dark.setChecked(SettingsPreferences.isDark(activity));
         dark.setOnCheckedChangeListener((button, checked) -> SettingsPreferences.setDark(activity, checked));
@@ -20,7 +21,8 @@ final class SettingsActions {
         root.findViewById(R.id.btnLogout).setOnClickListener(v -> logout.run());
     }
     static void unbind(View root) {
-        MaterialSwitch dark = root.findViewById(R.id.swDark);
+        SwitchCompat dark = root.findViewById(R.id.swDark);
+        if(dark==null)return;
         dark.setOnCheckedChangeListener(null);
         root.findViewById(R.id.btnShare).setOnClickListener(null);
         root.findViewById(R.id.btnSupport).setOnClickListener(null);

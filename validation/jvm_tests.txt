@@ -1,0 +1,4 @@
+PASS: pricing and delivery policy (6 checks)
+PASS: native pickup policy and order history (17 checks)
+PASS: address book, strict checkout and profile lifecycle (35 checks)
+AddressPinTest: 12 assertions passed

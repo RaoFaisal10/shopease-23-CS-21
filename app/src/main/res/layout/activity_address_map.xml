@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="@color/canvas" app:title="Choose delivery location" app:titleTextColor="@color/ink"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <com.google.android.material.textfield.TextInputLayout style="@style/ShopTextField" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:hint="Search city, street or area">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/mapSearchInput" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/ink" android:inputType="textCapWords" android:imeOptions="actionSearch" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/mapSearchButton" style="@style/ShopProfileRetry" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Find" android:textAllCaps="false" android:textColor="@color/link_text"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <TextView android:id="@+id/mapProvider" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:minHeight="44dp" android:gravity="center_vertical" android:textColor="@color/link_text" android:textSize="12sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/useCurrentLocation" style="@style/ShopSettingsButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My location" android:textAllCaps="false" android:textColor="@color/link_text"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/addressMap" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/surface_muted"/>
+    <TextView android:id="@+id/mapAttribution" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp" android:text="© OpenStreetMap contributors" android:textColor="@color/link_text" android:textSize="12sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/surface" android:padding="16dp">
+        <TextView android:id="@+id/addressPinStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap the map to place a pin"
+            android:textColor="@color/ink" android:textStyle="bold" android:textSize="15sp" android:maxLines="3"/>
+        <TextView android:id="@+id/addressMapStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Drag the pin to refine the location." android:textColor="@color/muted" android:textSize="12sp" android:accessibilityLiveRegion="polite" android:maxLines="3"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/confirmLocation" android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginTop="8dp" android:text="Confirm location" android:textAllCaps="false" android:textColor="@color/on_primary_action"
+            app:backgroundTint="@color/primary_action" app:cornerRadius="18dp" android:enabled="false"/>
+    </LinearLayout>
+</LinearLayout>

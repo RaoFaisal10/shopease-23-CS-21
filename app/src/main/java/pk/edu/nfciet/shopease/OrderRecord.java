@@ -10,7 +10,7 @@ import java.util.Map;
 
 /** Read-only order snapshot. Never re-price historical items from the current catalog. */
 final class OrderRecord {
-    final String id, status, payment, name, phone, city, street;
+    final String id, status, payment, name, phone, city, street,addressLabel,landmark;
     final boolean pickup;
     final String pickupName,pickupAddress;
     final Long subtotal, delivery, total;
@@ -33,7 +33,7 @@ final class OrderRecord {
         pickupName=text(point.get("name"));pickupAddress=text(point.get("address"));
         name=pickup?text(point.get("customerName")):text(a.get("name"));
         phone=pickup?text(point.get("customerPhone")):text(a.get("phone"));
-        city=text(a.get("city")); street=text(a.get("street"));
+        city=text(a.get("city")); street=text(a.get("street")); addressLabel=text(a.get("label"));landmark=text(a.get("landmark"));
         List<Item> parsed=new ArrayList<>();
         if(m.get("items") instanceof List) for(Object x:(List<?>)m.get("items"))
             if(x instanceof Map) parsed.add(new Item((Map<?,?>)x));
@@ -77,6 +77,7 @@ final class OrderRecord {
         return b.append("Subtotal: ").append(money(subtotal)).append("\nDelivery: ").append(money(delivery))
             .append("\nTotal: ").append(money(total)).append("\n\nPayment\n").append(paymentLabel())
             .append(pickup?"\n\nStore pickup\n":"\n\nDelivery information\n").append(visible(name)).append("\n").append(visible(phone))
-            .append("\n").append(visible(pickup?pickupName:street)).append("\n").append(visible(pickup?pickupAddress:city)).toString();
+            .append("\n").append(visible(pickup?pickupName:street)).append("\n").append(visible(pickup?pickupAddress:city))
+            .append(!pickup&&!addressLabel.isEmpty()?"\n"+addressLabel:"").append(!pickup&&!landmark.isEmpty()?"\nInstructions: "+landmark:"").toString();
     }
 }

@@ -7,6 +7,8 @@ on:
 
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -39,3 +41,19 @@ jobs:
         with:
           name: ShopEase-v4-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish Assignment 4 release after successful build
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! grep -Fq 'versionName = "4.2.1"' app/build.gradle.kts; then
+            echo "Not the approved Assignment 4 revision; skipping release."
+            exit 0
+          fi
+          cp app/build/outputs/apk/debug/app-debug.apk shopease-23-CS-21-v4.0.apk
+          if gh release view v4.0 >/dev/null 2>&1; then
+            echo "Existing v4.0 release found; not replacing a published asset automatically."
+            exit 0
+          fi
+          gh release create v4.0 shopease-23-CS-21-v4.0.apk --target "$GITHUB_SHA" --title "ShopEase Assignment 4 - Maps, Location and Store Pickup" --notes "Assignment 4 source version 4.2.1. Includes store pickup, nearest point, directions, Google Maps with OpenStreetMap fallback, and delivery address selection. APK built by GitHub Actions."

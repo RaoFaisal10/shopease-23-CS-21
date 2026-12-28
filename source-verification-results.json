@@ -1,11 +1,11 @@
 {
-  "passed": 29,
-  "total": 29,
+  "passed": 45,
+  "total": 45,
   "checks": [
     {
       "check": "XML parsing",
       "passed": true,
-      "detail": "68 files"
+      "detail": "72 files"
     },
     {
       "check": "Android resource references",
@@ -20,7 +20,7 @@
     {
       "check": "Java syntax parse",
       "passed": true,
-      "detail": "Parsed Java files: 32"
+      "detail": "Parsed Java files: 43"
     },
     {
       "check": "Splash only launcher",
@@ -144,6 +144,86 @@
     },
     {
       "check": "Seed contains 8 products",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Profile uses compatible switch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Profile contact save does not overwrite address book",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Address book and editor registered private",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Home delivery requires selected address before submit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Checkout validates authoritative product stock and price",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Map address location explicitly selected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shared full screen address picker",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Dual map provider selection implemented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "OpenStreetMap attribution and identifiable agent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Pickup uses map markers, location and nearest distance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SDK versions pinned and legacy build flags removed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Pickup order and bonus notification contract",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Existing user document address book",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Google maps key kept local",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "osmdroid configuration provider interface",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Deprecated dependency constraint option removed",
       "passed": true,
       "detail": ""
     }

@@ -1,0 +1,46 @@
+PASS XML parsing 72 files
+PASS Android resource references 0 missing: []
+PASS Java R.* resource references 0 missing []
+PASS Java syntax parse Parsed Java files: 43
+PASS Splash only launcher 
+PASS Internet permission 
+PASS Firebase auth + Firestore implemented 
+PASS Firebase session splash routing 
+PASS Required package name 
+PASS A2 source Product.java 
+PASS A2 source CartItem.java 
+PASS A2 source ProductAdapter.java 
+PASS A2 source ProductDetailActivity.java 
+PASS A2 source CartAdapter.java 
+PASS A2 source CartActivity.java 
+PASS A2 source CheckoutActivity.java 
+PASS A2 layouts complete 
+PASS A2 menu available 
+PASS A2 navigation registered 
+PASS Firestore product collection used 
+PASS Firestore cart subcollection used 
+PASS Real time cart listener 
+PASS Cart quantity transaction 
+PASS Atomic order and cart deletion 
+PASS Checkout field validation 
+PASS Delivery pricing policy 
+PASS Glide and RecyclerView dependencies 
+PASS Firestore rules match required collections 
+PASS Seed contains 8 products 
+PASS Profile uses compatible switch 
+PASS Profile contact save does not overwrite address book 
+PASS Address book and editor registered private 
+PASS Home delivery requires selected address before submit 
+PASS Checkout validates authoritative product stock and price 
+PASS Map address location explicitly selected 
+PASS Shared full screen address picker 
+PASS Dual map provider selection implemented 
+PASS OpenStreetMap attribution and identifiable agent 
+PASS Pickup uses map markers, location and nearest distance 
+PASS SDK versions pinned and legacy build flags removed 
+PASS Pickup order and bonus notification contract 
+PASS Existing user document address book 
+PASS Google maps key kept local 
+PASS osmdroid configuration provider interface 
+PASS Deprecated dependency constraint option removed 
+{"passed": 45, "total": 45}

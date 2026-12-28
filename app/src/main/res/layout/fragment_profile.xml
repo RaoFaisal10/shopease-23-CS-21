@@ -52,24 +52,9 @@
                 android:inputType="phone" android:maxLines="1" android:enabled="false" android:saveEnabled="false"
                 android:textColor="@color/ink" android:textSize="14sp"/>
         </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilCity"
-            style="@style/ShopTextField" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:hint="@string/profile_city" android:saveEnabled="false">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCity"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp"
-                android:inputType="textCapWords" android:maxLines="1" android:enabled="false" android:saveEnabled="false"
-                android:textColor="@color/ink" android:textSize="14sp"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAddress"
-            style="@style/ShopTextField" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:hint="@string/profile_address" android:saveEnabled="false">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAddress"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp"
-                android:inputType="textPostalAddress|textMultiLine" android:minLines="2" android:maxLines="4" android:gravity="top|start" android:enabled="false" android:saveEnabled="false"
-                android:textColor="@color/ink" android:textSize="14sp"/>
-        </com.google.android.material.textfield.TextInputLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="7dp" android:text="@string/profile_optional" android:textColor="@color/muted" android:textSize="11sp"/>
+            android:layout_marginTop="8dp" android:text="Your contact details can be reused at checkout."
+            android:textColor="@color/muted" android:textSize="12sp"/>
         <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
             android:layout_width="match_parent" android:layout_height="59dp" android:layout_marginTop="19dp"
             android:enabled="false" android:text="@string/profile_save" android:textAllCaps="false"
@@ -87,6 +72,15 @@
             android:visibility="gone" android:text="@string/profile_retry" android:textAllCaps="false"
             android:textColor="@color/ink" app:cornerRadius="14dp"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="Delivery addresses" android:textColor="@color/ink"
+            android:textSize="22sp" android:fontFamily="sans-serif-bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Save home, work or another delivery location." android:textColor="@color/muted" android:textSize="13sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnManageAddresses"
+            style="@style/ShopProfileRetry" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:text="Manage saved addresses  →" android:textAllCaps="false"
+            android:textColor="@color/link_text" app:cornerRadius="16dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="28dp" android:text="@string/settings_title" android:textColor="@color/ink"
             android:textSize="23sp" android:fontFamily="sans-serif-black"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -94,7 +88,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:background="@drawable/bg_a2_white"
             android:orientation="vertical" android:padding="16dp">
-            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swDark"
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swDark"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
                 android:saveEnabled="false" android:text="@string/settings_dark" android:textColor="@color/ink"
                 android:fontFamily="sans-serif-bold" app:thumbTint="@color/settings_switch_thumb" app:trackTint="@color/settings_switch_track"/>
@@ -118,5 +112,7 @@
                 android:minHeight="48dp" android:gravity="start|center_vertical" android:textAllCaps="false"
                 android:text="@string/settings_logout" android:textColor="@color/coral"/>
         </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:text="ShopEase 4.2.1" android:gravity="center" android:textColor="@color/muted" android:textSize="12sp"/>
     </LinearLayout>
 </ScrollView>
