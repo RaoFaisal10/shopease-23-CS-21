@@ -12,7 +12,7 @@ public final class PickupPoint {
         this.id=id; this.name=name; this.address=address; this.lat=lat; this.lng=lng;
     }
     public static boolean validCoordinates(double lat, double lng) {
-        return Double.isFinite(lat) && Double.isFinite(lng) && Math.abs(lat)<=90 && Math.abs(lng)<=180;
+        return PickupPolicy.validCoordinates(lat,lng);
     }
     public static PickupPoint from(DocumentSnapshot doc) {
         Map<String,Object> data=doc.getData();

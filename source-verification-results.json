@@ -5,7 +5,7 @@
     {
       "check": "XML parsing",
       "passed": true,
-      "detail": "66 files"
+      "detail": "68 files"
     },
     {
       "check": "Android resource references",
@@ -20,7 +20,7 @@
     {
       "check": "Java syntax parse",
       "passed": true,
-      "detail": "Parsed Java files: 27"
+      "detail": "Parsed Java files: 32"
     },
     {
       "check": "Splash only launcher",

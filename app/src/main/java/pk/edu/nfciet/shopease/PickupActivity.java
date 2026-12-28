@@ -102,7 +102,12 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         }
         fragment.getMapAsync(ready->{
             if(!alive()) return;
-            map=ready; if(lastFix!=null)enableBlueDot(); map.getUiSettings().setZoomControlsEnabled(true);
+            map=ready;
+            boolean dark=(getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                ==android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            if(dark)map.setMapStyle(new com.google.android.gms.maps.model.MapStyleOptions(
+                "[{\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#192638\"}]},{\"elementType\":\"labels.text.fill\",\"stylers\":[{\"color\":\"#b4c0d2\"}]},{\"elementType\":\"labels.text.stroke\",\"stylers\":[{\"color\":\"#101827\"}]},{\"featureType\":\"road\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#46576d\"}]},{\"featureType\":\"water\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#14223d\"}]}]"));
+            if(lastFix!=null)enableBlueDot(); map.getUiSettings().setZoomControlsEnabled(true);
             map.getUiSettings().setMapToolbarEnabled(false);
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(31.4187,73.0791),12f));
             mapStatus.setText("Tap a marker to view the pickup point.");

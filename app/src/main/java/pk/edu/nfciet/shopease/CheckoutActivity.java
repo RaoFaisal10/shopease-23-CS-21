@@ -115,7 +115,7 @@ public class CheckoutActivity extends AppCompatActivity {
         choosePickup.setVisibility(pickup?View.VISIBLE:View.GONE);
         chosenPickup.setVisibility(pickup&&chosen!=null?View.VISIBLE:View.GONE);
         if(chosen!=null)chosenPickup.setText(chosen.name+"\n"+chosen.address);
-        if(loaded){summary.setText(ShopMoney.rs(subtotal+(pickup?0:ShopMoney.delivery(subtotal))));
+        if(loaded){summary.setText(ShopMoney.rs(subtotal+PickupPolicy.fee(pickup,subtotal)));
             deliveryLabel.setText(pickup?"Free":ShopMoney.deliveryLabel(subtotal));}
     }
     private TextInputEditText[] shippingFields() { return new TextInputEditText[]{name, phone, city, address}; }
@@ -304,7 +304,7 @@ public class CheckoutActivity extends AppCompatActivity {
         final boolean storePickup=pickup;
         final PickupPoint selected=chosen;
         final String customerName=value(name),customerPhone=value(phone);
-        long delivery = storePickup?0:ShopMoney.delivery(subtotal);
+        long delivery = PickupPolicy.fee(storePickup,subtotal);
         Map<String, Object> order = new HashMap<>();
         order.put("userId", uid); order.put("items", items);
         order.put("subtotal", subtotal); order.put("deliveryFee", delivery);

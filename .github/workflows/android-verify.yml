@@ -2,7 +2,7 @@ name: ShopEase Android build verification
 
 on:
   push:
-    branches: [main, assignment-2]
+    branches: [main, assignment-2, assignment-3, assignment-4]
   workflow_dispatch:
 
 jobs:
@@ -26,7 +26,10 @@ jobs:
         run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Verify Java and XML source
-        run: python3 scripts/verify_source.py
+        run: |
+          python3 scripts/verify_source.py
+          java tests/NativeOfflineTestRunner.java
+          python3 scripts/seed_pickup_points.py
 
       - name: Assemble Android debug APK
         run: ./gradlew --no-daemon --stacktrace assembleDebug
@@ -34,5 +37,5 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: ShopEase-v2-debug-APK
+          name: ShopEase-v4-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk

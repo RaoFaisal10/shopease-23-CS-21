@@ -42,11 +42,8 @@ public class JavaSyntaxCheck {public static void main(String[] args) throws Exce
 '''
 with tempfile.TemporaryDirectory() as tmp:
  p=Path(tmp)/'JavaSyntaxCheck.java';p.write_text(parser_java)
- r=subprocess.run(['javac',str(p)],capture_output=True,text=True)
- if r.returncode!=0:report('Java parser preparation',False,r.stderr)
- else:
-  out=subprocess.run(['java','-cp',tmp,'JavaSyntaxCheck']+[str(p) for p in java],capture_output=True,text=True)
-  report('Java syntax parse',out.returncode==0,(out.stdout+out.stderr).strip()[:500])
+ out=subprocess.run(['java',str(p)]+[str(f) for f in java],capture_output=True,text=True)
+ report('Java syntax parse',out.returncode==0,(out.stdout+out.stderr).strip()[:500])
 manifest=(root/'app/src/main/AndroidManifest.xml').read_text()
 report('Splash only launcher',manifest.count('android.intent.action.MAIN')==1 and 'name=".SplashActivity"' in manifest)
 report('Internet permission', 'android.permission.INTERNET' in manifest)

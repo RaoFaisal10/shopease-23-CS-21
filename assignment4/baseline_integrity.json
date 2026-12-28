@@ -1,0 +1,447 @@
+{
+  "input": "ShopEase(1).zip",
+  "input_sha256": "1b518ef7638621d7d64cb6f031b0d64248c36cae0001471b80efb51e19fdd371",
+  "firebase_project": "shop-ease-228e9",
+  "application_id": "pk.edu.nfciet.shopease",
+  "original_source_files": 87,
+  "unchanged": 45,
+  "intentionally_changed": 42,
+  "excluded_generated_or_machine_local_files": 588,
+  "files": {
+    ".github/workflows/android-verify.yml": {
+      "original": "e8a91f4a5ebf341dbb2f611b0a20c7051773de25db7a1fde1e62f6ced1c8c24c",
+      "current": "d16aba65a7d46597f30075453752e24505389549ba8fb81059472a02702075a8",
+      "unchanged": false
+    },
+    ".gitignore": {
+      "original": "39cd6fcb8851a5aa9b3d85c1b3027f7fdf5fe7203f09299d8ffafd8a7383e244",
+      "current": "8c4d8c32398c95370e5f38952864e26be3bf850a80252648e8e279766497c185",
+      "unchanged": false
+    },
+    "ASSIGNMENT2_SETUP.txt": {
+      "original": "69250e3fdd17af25fb2a8470be43488cdc4f366587e2fd7bd95f3f9cc5898c2d",
+      "current": "69250e3fdd17af25fb2a8470be43488cdc4f366587e2fd7bd95f3f9cc5898c2d",
+      "unchanged": true
+    },
+    "FIREBASE_AND_BUILD_CHECKLIST.txt": {
+      "original": "865c6e0bc4671a86cf15bd13e965757c3ce464e56474324be86503461610d78c",
+      "current": "865c6e0bc4671a86cf15bd13e965757c3ce464e56474324be86503461610d78c",
+      "unchanged": true
+    },
+    "GETTING_STARTED.txt": {
+      "original": "d45868960bda21b5ca8eda5487122f7e9c56e6c06aff45dee57036bffa09466d",
+      "current": "d45868960bda21b5ca8eda5487122f7e9c56e6c06aff45dee57036bffa09466d",
+      "unchanged": true
+    },
+    "SETUP_STATUS.txt": {
+      "original": "e7d608f4f3c6f983fe856a5fe5c773c0063df0464157c0afea4bb4c51a874946",
+      "current": "e7d608f4f3c6f983fe856a5fe5c773c0063df0464157c0afea4bb4c51a874946",
+      "unchanged": true
+    },
+    "app/build.gradle.kts": {
+      "original": "274ce38fa3c55eb809cc3d5cf25d9775cfbc5397761f970ba21c4eecbf4fa279",
+      "current": "9b7c038f4ad9dc7b14405eb6d24f103fe10a8b71cbb38a58ea316e9b5f203995",
+      "unchanged": false
+    },
+    "app/google-services.json": {
+      "original": "1a3311937f2c0e2efd5c073b6a36f2c7ab8dd688c728350735875fb46e5f9e5c",
+      "current": "1a3311937f2c0e2efd5c073b6a36f2c7ab8dd688c728350735875fb46e5f9e5c",
+      "unchanged": true
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "original": "a772aea818e233d21e888580c6689496625950e7f280c82284c960e19e4af09f",
+      "current": "82f2b47ea7971c8d96b3e4c7c7762644790b3d1dfd1c4b3617649b5277728560",
+      "unchanged": false
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/AppUi.java": {
+      "original": "9af19d0a7af3e04acde03e8b7bdb4a9c2c3a2fa878a1563ff864658d4a41a1fd",
+      "current": "72d421cc78ace498be330d9c74de495aa30ce96c4396a78bfae786790c5df63c",
+      "unchanged": false
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/CartActivity.java": {
+      "original": "8e5f6383cc18474ca24cf8e8c508582f30fea335ee5da59e877bb4a604f54149",
+      "current": "8e5f6383cc18474ca24cf8e8c508582f30fea335ee5da59e877bb4a604f54149",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/CartAdapter.java": {
+      "original": "2fe6276f56f03787c291190524701ad8a474a2f741b80136dd0c013d43a411ff",
+      "current": "2fe6276f56f03787c291190524701ad8a474a2f741b80136dd0c013d43a411ff",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/CartItem.java": {
+      "original": "b6f013516d1920d630de6a286cd4d91a5fddc71691af4421782d8e0bd3759b90",
+      "current": "b6f013516d1920d630de6a286cd4d91a5fddc71691af4421782d8e0bd3759b90",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/CheckoutActivity.java": {
+      "original": "00c1b071b0c95db676d1ee9e52355f72f3f2330f1c693ee2c6aac7a9787648eb",
+      "current": "ba19a0b603653577a52f2ce1ebef9812630be9ca548ed54953ac091ffa0c56fa",
+      "unchanged": false
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/FirestoreUiErrors.java": {
+      "original": "a5c444610e709c00713a12cec34122e7fc8750114ced91e12b2d8456da7e9b6a",
+      "current": "a5c444610e709c00713a12cec34122e7fc8750114ced91e12b2d8456da7e9b6a",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/LoginActivity.java": {
+      "original": "7dc45812122a427a79d6fdd44758357d8675b78657761f75e8398de0a12b81cd",
+      "current": "7dc45812122a427a79d6fdd44758357d8675b78657761f75e8398de0a12b81cd",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/Product.java": {
+      "original": "8a5e1cd2d155145a87a226f712173527fb4e5b3c9d71720d1eaeee5d8a6364f4",
+      "current": "8a5e1cd2d155145a87a226f712173527fb4e5b3c9d71720d1eaeee5d8a6364f4",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/ProductAdapter.java": {
+      "original": "4864bcd7d17b33236796425173a12254d5645ad757826808931c7ab7e8fff053",
+      "current": "4864bcd7d17b33236796425173a12254d5645ad757826808931c7ab7e8fff053",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/ProductDetailActivity.java": {
+      "original": "cae490a8bd530205ce6c33653541b90b84013f482df7efeb9c47017e7af77a5c",
+      "current": "cae490a8bd530205ce6c33653541b90b84013f482df7efeb9c47017e7af77a5c",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/ProductListActivity.java": {
+      "original": "c8163d8a4744ef2c1c9362e881d7f2484543aa42bf872a9638f257398b68ec26",
+      "current": "41924841febebc74853dcf3ee50489975d58db92d689e211ae429170f6a08bae",
+      "unchanged": false
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/ShopArtworkView.java": {
+      "original": "8a79c3c23236432e0e9f0e1f81a92d3a40d6c7fb69c97a17320ae5c8e1626f94",
+      "current": "8a79c3c23236432e0e9f0e1f81a92d3a40d6c7fb69c97a17320ae5c8e1626f94",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/ShopMoney.java": {
+      "original": "fdb13661d4360683e7d03986a401c53e7605e4a54c93f7993b014eb040372814",
+      "current": "fdb13661d4360683e7d03986a401c53e7605e4a54c93f7993b014eb040372814",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/SignUpActivity.java": {
+      "original": "4b38e6ec3ee5ef61f84b93718bd21df6f91d10dcfa8f468c70440af5f048267f",
+      "current": "4b38e6ec3ee5ef61f84b93718bd21df6f91d10dcfa8f468c70440af5f048267f",
+      "unchanged": true
+    },
+    "app/src/main/java/pk/edu/nfciet/shopease/SplashActivity.java": {
+      "original": "93f8047130ba6ad27d2220f6202a70f9b1c72caa857c62c99406db35e7a5aa6b",
+      "current": "93f8047130ba6ad27d2220f6202a70f9b1c72caa857c62c99406db35e7a5aa6b",
+      "unchanged": true
+    },
+    "app/src/main/res/color/category_chip_background.xml": {
+      "original": "f0f05ea84dfa72cc67cdd496ccd858fb314de85eeb32b731a84a6ceed7b5343b",
+      "current": "31ff820e8c35175270fcff0674f2743b2f5c1a5ddbeda84a03487a35830a917f",
+      "unchanged": false
+    },
+    "app/src/main/res/color/category_chip_text.xml": {
+      "original": "05248756ef0c54224c99f66ccaf337a61c93c24c7d9d290653b3f322146daf05",
+      "current": "a46cd6f2c1dfc002db5265fc566e71b036c61908170b93cc918f37f514e0ca85",
+      "unchanged": false
+    },
+    "app/src/main/res/color/input_stroke.xml": {
+      "original": "a74f92c052f59c71a9bfa7bda061ca22512cad462c11ed67fbee852df66e8021",
+      "current": "dab99ae374c6a57a8b86838499a7a236f174de0777482f0ad222dad649c43ca1",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_art.xml": {
+      "original": "94d9787736dafd2ba3fbef84f4211e67fe771532ce5e23667b4963a06f2507f7",
+      "current": "f4381f8b045a8a62c6248bb5ccca3e559729f5a3b576e9fd80e217e1eff6a4f3",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_hero.xml": {
+      "original": "3a3f1b008356b086b214416793aa093ca43b14cf4adeb3232abd0b5bf1466b39",
+      "current": "1a9e9a390199ed741acbbc2f6b0e1acbf3ad5dc07501115d44c07a7c41d97d17",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_item.xml": {
+      "original": "5ac12d5d2d893de9cc563fe658a7d1d5d8d3460171e7db076e332ee885ed5406",
+      "current": "b8c97416e92f54ea2cd047940d9734946a602e08aedcc45438786670622dc64e",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_loading.xml": {
+      "original": "3d5360d9850a90e98521a43ed22d837e462280eefef68ec886743859adf949bd",
+      "current": "3d5360d9850a90e98521a43ed22d837e462280eefef68ec886743859adf949bd",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_a2_qty.xml": {
+      "original": "72040716b46739a70351ed5f9a9c3bcc9e01a04edf4c594055badba46d020759",
+      "current": "72040716b46739a70351ed5f9a9c3bcc9e01a04edf4c594055badba46d020759",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_a2_success.xml": {
+      "original": "3266eced4f09467005e50d2560ce8a77529ce2904188d4e92d9e2e798068f1ef",
+      "current": "a810d948b354a1b08f69823ab8349486d3d2185d5050c72104369f9c77c59687",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_tag.xml": {
+      "original": "64c40b1eece6ea83db2ff1d60a2defee1e31f3bf1d4b6790a47364da290f9ab4",
+      "current": "9af784e802fde4cdf9eb316cd03568499ee9968c5cbf3601d2b98b9673db2206",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_a2_white.xml": {
+      "original": "cc92d9a46bc463baff10070c328bb56fa080c5d93e622c1644abb2253597a98c",
+      "current": "ed4cf72a4599498d2b89079482019d80b67f0ecb90d3ac9e97e68b580deab062",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_artboard.xml": {
+      "original": "daff888db879a76dcfadd6ce474bdacb847b32e1dd2dba31cfc9cafb01e93822",
+      "current": "866b1bd6f19339241cc09708e8cdb5b418a5399715b7933c84abeb9197a6bd4c",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_border_pill.xml": {
+      "original": "e3d686f5496565656fd785d48b4f15b3352b63c2dde8814f774388c3db04db2e",
+      "current": "a94fa1de92616336e9fe2211d9a97e1d68592c49d9945d641b65920d2758e7b1",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_button.xml": {
+      "original": "09a3166ef5c00e10b0c0d7d987b57fc9fbdb57b21283e7850933488074988ca8",
+      "current": "f887a7b01c52ad1343b2e1c24db8467ed908f26d6d79fd5d1a4fd4e0adaf4fd5",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_cream_card.xml": {
+      "original": "2a608db32200442b822d7a818f72995067bb68218bb04426a83ee5c3d7a57c2c",
+      "current": "b70287391f28ad1b5c591f56750592e0977c1a6327a99a9324ca8b2a0a05db80",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_note.xml": {
+      "original": "5e8dcede21e8f5fa4a21ece974b368c1d1ac0c8f811380db4a1ef459353059b0",
+      "current": "b864de5a6aa8874affde926bd4d605dbf0cee21b63b2e87ecd9248881877a1e7",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_orange_pill.xml": {
+      "original": "8822c9d101113fd43493f4dc799a184ad577c6f6fe27b1c832d801ec426d8864",
+      "current": "8822c9d101113fd43493f4dc799a184ad577c6f6fe27b1c832d801ec426d8864",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_outline.xml": {
+      "original": "ab9146dcc061ac3b908f9ddb8cd840c797afb9cd3cfaff977b436cf931a82e5f",
+      "current": "38e2522d188f0731ab295b16b4c361e447e0e82be8b099d826ac49daf9ef77b3",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_product_base.xml": {
+      "original": "ac35592038c559c901f27481dd4fcff67c5c1cbef69d9f2792494a1b4349c461",
+      "current": "2c34b1fb6765ab4d86359533178df616fcedd8eb75089dbe613fda0dbc450847",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_product_placeholder.xml": {
+      "original": "745beff7406ac67e7c2704c858d1085515902e21b3e37c82c4db1569d89cdd04",
+      "current": "745beff7406ac67e7c2704c858d1085515902e21b3e37c82c4db1569d89cdd04",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_soft_page.xml": {
+      "original": "035f731ad35033955588c99b0cf425b47d53db968dd1580202a516b32486be10",
+      "current": "e3884939f321124afae6f3db4c4c7cafb8abf0e3e2d092fd4d078a324d683c1e",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/bg_splash.xml": {
+      "original": "f73b840b99ed548d6f06e633f90181387b38d42e359954310d765f1c8fac1e8f",
+      "current": "f73b840b99ed548d6f06e633f90181387b38d42e359954310d765f1c8fac1e8f",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_splash_glow.xml": {
+      "original": "55e23847eb5bd32aa07caacc544ab3d1cf3e91155eb0dfbccac9449afc6a5553",
+      "current": "55e23847eb5bd32aa07caacc544ab3d1cf3e91155eb0dfbccac9449afc6a5553",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/bg_splash_logo.xml": {
+      "original": "f35527933fd4c6cb499d3fc49e277a062283e2997e213bbf6c17de825ab910c1",
+      "current": "f35527933fd4c6cb499d3fc49e277a062283e2997e213bbf6c17de825ab910c1",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/ic_a2_arrow.xml": {
+      "original": "061198aa9d8cde52903eefacbd8831fa4c2ddd1d7264c06eea2aab7098469ddc",
+      "current": "061198aa9d8cde52903eefacbd8831fa4c2ddd1d7264c06eea2aab7098469ddc",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/ic_a2_bag.xml": {
+      "original": "0c5d7ae49d46e25e45db9b105760bdab126fef0d46530e83238a1d218eab7fc5",
+      "current": "0c5d7ae49d46e25e45db9b105760bdab126fef0d46530e83238a1d218eab7fc5",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/ic_a2_box.xml": {
+      "original": "2492ebf5d956ff3fe2f2c24c9d083aa153fac7986c320b686331ad13f680459a",
+      "current": "2492ebf5d956ff3fe2f2c24c9d083aa153fac7986c320b686331ad13f680459a",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/ic_a2_check.xml": {
+      "original": "568b299e068d68c7c390e5ce1e6c3a93dd6675e3abbb5b4068119874c4f8431e",
+      "current": "03af6059730f6c85fda5fbb34e62f71ffa902e101be1e064fd5be35ab642dda4",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/ic_arrow_back.xml": {
+      "original": "3ebdb398a19696c393c437403556401407daf413d7e60f12e44ab956251457bb",
+      "current": "95201ec21f0016fe907413d8ca979fe5a7fe5ebbcd602d64784b4b756fa5f64c",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/ic_arrow_right.xml": {
+      "original": "eec9862d1051dc9b0a4cb9db6b2da60f61c001696add36d733cbc63073a1eb30",
+      "current": "eec9862d1051dc9b0a4cb9db6b2da60f61c001696add36d733cbc63073a1eb30",
+      "unchanged": true
+    },
+    "app/src/main/res/drawable/ic_cart.xml": {
+      "original": "f546dfd40507af3ac81642e27f514ed8987fb745a70e50cac584fd50f3be9e23",
+      "current": "fb446f314fbe410e62a6aa128b0aa33f9c43521a4613f28c5a1ee15a0b34cc6c",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/ic_search.xml": {
+      "original": "1bd08a94114ac1bcffc2fffcee5efb30837f2720869df297b16e9440bdff8d82",
+      "current": "56eeb1b62a443acd1cea7031221986bc48bca2d6b0568a3590c420ac4f4bf6dc",
+      "unchanged": false
+    },
+    "app/src/main/res/drawable/ic_shop_logo.xml": {
+      "original": "975906d39f6da807ced80f1c06c7ac3aa2fad41ad8b06bf3596cfcd9fbc690ae",
+      "current": "975906d39f6da807ced80f1c06c7ac3aa2fad41ad8b06bf3596cfcd9fbc690ae",
+      "unchanged": true
+    },
+    "app/src/main/res/layout/activity_cart.xml": {
+      "original": "8f398d7799b334a9f919661ad5b437a9ee42bb713c5e68684c19216a6c033219",
+      "current": "1ce2aefcd066f2fdd4a5f592171d464c0c6ad115a670c60e67743d8a58a507e3",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_checkout.xml": {
+      "original": "eb31bb58a8b7d6fa49966ee343e90352933aaa2e8f981b9907cf2d110c118fce",
+      "current": "aa837d817b53f8535c7aa07008e8ea09e891a65ac1c661af268e104ad5b9264c",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_login.xml": {
+      "original": "b48cced899b38ec1025f0dfe19396995492abf73df1714502f6a30d75b0743da",
+      "current": "44c39593008ddcb673bf6414613ad56e19320f3618996ef7719e4faa64e0455f",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_product_detail.xml": {
+      "original": "9cae0a7f52d582b9fa17f5d24e0823691732c55a90626361d0a524f550d72d6d",
+      "current": "72cd5e6c9a3f6c80da6538f492aed5fd825a97431d97734eb147135cfbc37493",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_product_list.xml": {
+      "original": "c9f015c2c3d5711eff856c68111555fc8c69aba0de5c0e13f2505da4f2cbfc54",
+      "current": "8f4f6eede2f70a8e6a4d1c84877f4547080b1321a5cc4ebd5ca0967c5924fbea",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_sign_up.xml": {
+      "original": "cebddd8a92e85eefab58865758147e9531fc3dbba9284591d320334f423cb2b8",
+      "current": "9f9e33c3475855763b5a986c4ef0c34b36400e154cd8371307b4c712ba59d4ba",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/activity_splash.xml": {
+      "original": "37037e4274af6dbb71c8c8864a2cee54bea84f4871f0e63ec809e09cc241342a",
+      "current": "37037e4274af6dbb71c8c8864a2cee54bea84f4871f0e63ec809e09cc241342a",
+      "unchanged": true
+    },
+    "app/src/main/res/layout/item_cart.xml": {
+      "original": "3fecdf976082b1c1dee6d4836906d30e6965f74e0d3d49ec412fc727ac4884a9",
+      "current": "7ae01f22b9367ee5cc105e3708f028b6859bb1c35642a7732090aa7758f2868e",
+      "unchanged": false
+    },
+    "app/src/main/res/layout/item_product.xml": {
+      "original": "168e0bf1cb7457bb8f3a4cf0d44b3ca011ee9ca9caa3bd277fceb59190e1d507",
+      "current": "92b79e9a682faf7200e2f74cdcc855729af02723fc565fa048cd4ea33a6022b9",
+      "unchanged": false
+    },
+    "app/src/main/res/menu/menu_main.xml": {
+      "original": "38e3ad2323320425160dd04b247a3ba8d03b60b03e1051ba274498a626029cae",
+      "current": "38e3ad2323320425160dd04b247a3ba8d03b60b03e1051ba274498a626029cae",
+      "unchanged": true
+    },
+    "app/src/main/res/values/colors.xml": {
+      "original": "debe985050abc809e35122e2ce8a0a9cd8bbeddbca1990a36a1fb5ddf4bbd729",
+      "current": "1b598a2356a937ce6ace9233bc9ef7343747caf9488a8d67fbfb5c6ecf3c2410",
+      "unchanged": false
+    },
+    "app/src/main/res/values/strings.xml": {
+      "original": "d3ff681ba44567b1325ae189d380e2a5be990309ffc858dcb71101417fa9d9cc",
+      "current": "9b7cf4bc52708b49bdec7ee0c9dc0fc91f00d956a6331b3b0e5452498145e803",
+      "unchanged": false
+    },
+    "app/src/main/res/values/themes.xml": {
+      "original": "914e74ea2760a7b4f974ccfbee237fae65b7c5b8ffabc9487d462e54583dc825",
+      "current": "b1eaebb06790995fde5ee377b0f0216a3adf86fdcf20e2b925b3f46d80f0aee3",
+      "unchanged": false
+    },
+    "build.gradle.kts": {
+      "original": "3e4ad86a5837e95fea9d24d0b4521edbc250abd80dd3230a5cc02328e72a798d",
+      "current": "3e4ad86a5837e95fea9d24d0b4521edbc250abd80dd3230a5cc02328e72a798d",
+      "unchanged": true
+    },
+    "firebase.rules": {
+      "original": "afb39e72ce4f34d040fda557259f5cb467016059df125ba0dbeb8943c35413b1",
+      "current": "604886ebc9de5a373215bdd9156c6de7358466ae14e988c66ba4517ebf2cdce2",
+      "unchanged": false
+    },
+    "gradle.properties": {
+      "original": "25181bb80f2bbedeefc0a91589cbe22062a6da28d27e6df5b0a52393b08889dd",
+      "current": "25181bb80f2bbedeefc0a91589cbe22062a6da28d27e6df5b0a52393b08889dd",
+      "unchanged": true
+    },
+    "gradlew": {
+      "original": "9fa559143693ba6ac0c43a39ba3bdfb58db1de8a729f5a4a7f9c6ab80a7bcca7",
+      "current": "9fa559143693ba6ac0c43a39ba3bdfb58db1de8a729f5a4a7f9c6ab80a7bcca7",
+      "unchanged": true
+    },
+    "gradlew.bat": {
+      "original": "390931f7cbc78b95f7f8de9c515c418083b11af5e037be12ede9522e6e590467",
+      "current": "390931f7cbc78b95f7f8de9c515c418083b11af5e037be12ede9522e6e590467",
+      "unchanged": true
+    },
+    "settings.gradle.kts": {
+      "original": "0cdc3a7ae9bfa38e53a56602b299c33ebf0ae8118e5679fd852f48a5024d6173",
+      "current": "0cdc3a7ae9bfa38e53a56602b299c33ebf0ae8118e5679fd852f48a5024d6173",
+      "unchanged": true
+    },
+    "source-verification-results.json": {
+      "original": "001cc063b882789fa278521399b38c5f84b8c8715dc74c3b6bae4b765e041e4e",
+      "current": "3e841dad11eca5db39f9f814a33d05f45572bcd8cdead347125e0ff6621db764",
+      "unchanged": false
+    },
+    "firebase/products_seed.csv": {
+      "original": "d68bb9d9d45da5ef562c503997c220ac9902a65864d0f6e4e2284d3e704480ce",
+      "current": "d68bb9d9d45da5ef562c503997c220ac9902a65864d0f6e4e2284d3e704480ce",
+      "unchanged": true
+    },
+    "firebase/products_seed.json": {
+      "original": "ef5dc7462a201a872c35047c2ee51d9045e4a616faef1cb7bcd9faf06d830a70",
+      "current": "ef5dc7462a201a872c35047c2ee51d9045e4a616faef1cb7bcd9faf06d830a70",
+      "unchanged": true
+    },
+    "gradle/wrapper/bootstrap-src/org/gradle/wrapper/GradleWrapperMain.java": {
+      "original": "a36c6f43d811f24e5d3681d940d66acc8b8db120476e804305527857f9493221",
+      "current": "a36c6f43d811f24e5d3681d940d66acc8b8db120476e804305527857f9493221",
+      "unchanged": true
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "original": "04c1e37137355f5dc1d19be8f66f542936a29cececd8c96f53e8b576e6d5ca4d",
+      "current": "04c1e37137355f5dc1d19be8f66f542936a29cececd8c96f53e8b576e6d5ca4d",
+      "unchanged": true
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "original": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387",
+      "current": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387",
+      "unchanged": true
+    },
+    "preview/ShopEase_A2_Screen_Design_Preview.png": {
+      "original": "115c84f8e6a3777cf41e067b0c019736821cc9b912501ccadd4ee5b8c5449f92",
+      "current": "115c84f8e6a3777cf41e067b0c019736821cc9b912501ccadd4ee5b8c5449f92",
+      "unchanged": true
+    },
+    "preview/assignment2_screens.html": {
+      "original": "86cca1f60f583f67cc086804825ebc644d381342f52dc68593368013e24232fd",
+      "current": "86cca1f60f583f67cc086804825ebc644d381342f52dc68593368013e24232fd",
+      "unchanged": true
+    },
+    "scripts/verify-android.sh": {
+      "original": "2b267d1e8c3ebd5acd7c667d98ec95fda5ab33f5b5db868ce66f2491faa8604f",
+      "current": "2b267d1e8c3ebd5acd7c667d98ec95fda5ab33f5b5db868ce66f2491faa8604f",
+      "unchanged": true
+    },
+    "scripts/verify_source.py": {
+      "original": "5d25d02c068a2ccae938906f35354a6ccd71bed8ab19038461863e249bd96378",
+      "current": "c82c0179792ec215f158d6d702fb949b97eae654a8968acd24eba1e50f3e302b",
+      "unchanged": false
+    },
+    "tests/ShopMoneyTest.java": {
+      "original": "87cffcd0d863520c6d02accb904e99e5760d06b6a36d9c5822c73df9592c1ac1",
+      "current": "87cffcd0d863520c6d02accb904e99e5760d06b6a36d9c5822c73df9592c1ac1",
+      "unchanged": true
+    }
+  }
+}
