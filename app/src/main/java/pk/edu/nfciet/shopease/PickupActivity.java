@@ -1,6 +1,14 @@
 package pk.edu.nfciet.shopease;
 
 import android.os.Bundle;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.MarkerOptions;
 import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +28,8 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
     private TextView status;
     private View retry;
     private int request;
+    private GoogleMap map;
+    private TextView mapStatus;
     private FirebaseAuth.AuthStateListener listener;
     @Override protected void onCreate(Bundle state){
         super.onCreate(state); AppUi.lightBars(this);
@@ -33,7 +43,48 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         adapter=new PickupAdapter(this);list.setAdapter(adapter);
         retry.setOnClickListener(v->load());
         listener=auth->{if(!sameSession())finish();}; FirebaseAuth.getInstance().addAuthStateListener(listener);
+        setupMap();
         load();
+    }
+    private void setupMap(){
+        mapStatus=findViewById(R.id.mapStatus);
+        if(!BuildConfig.MAPS_CONFIGURED){
+            findViewById(R.id.pickupMap).setVisibility(View.GONE);
+            mapStatus.setText("Map unavailable — choose a pickup point from the list.");
+            return;
+        }
+        SupportMapFragment fragment=(SupportMapFragment)getSupportFragmentManager().findFragmentById(R.id.pickupMap);
+        if(fragment==null){
+            fragment=SupportMapFragment.newInstance();
+            getSupportFragmentManager().beginTransaction().replace(R.id.pickupMap,fragment).commitNow();
+        }
+        fragment.getMapAsync(ready->{
+            if(!alive()) return;
+            map=ready; map.getUiSettings().setZoomControlsEnabled(true);
+            map.getUiSettings().setMapToolbarEnabled(false);
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(31.4187,73.0791),12f));
+            mapStatus.setText("Tap a marker to view the pickup point.");
+            map.setOnInfoWindowClickListener(marker->{if(marker.getTag() instanceof PickupPoint)select((PickupPoint)marker.getTag());});
+            renderMarkers();
+        });
+    }
+    private void renderMarkers(){
+        if(map==null)return;
+        map.clear();
+        LatLngBounds.Builder bounds=new LatLngBounds.Builder();
+        for(PickupPoint p:points){
+            LatLng pos=new LatLng(p.lat,p.lng); bounds.include(pos);
+            Marker marker=map.addMarker(new MarkerOptions().position(pos).title(p.name).snippet(p.address)
+                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE)));
+            if(marker!=null)marker.setTag(p);
+        }
+        if(points.size()==1)map.animateCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(points.get(0).lat,points.get(0).lng),15f));
+        else if(points.size()>1){
+            LatLngBounds area=bounds.build();
+            findViewById(R.id.pickupMap).post(()->{
+                if(alive()&&map!=null)try{map.animateCamera(CameraUpdateFactory.newLatLngBounds(area,48));}catch(IllegalStateException ignored){}
+            });
+        }
     }
     private boolean sameSession(){return uid!=null&&uid.equals(FirebaseAuth.getInstance().getUid());}
     private boolean alive(){return sameSession()&&!isFinishing()&&!isDestroyed();}
@@ -52,7 +103,7 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
             });
     }
     private void refreshPoints(){
-        adapter.submit(points);status.setText(points.isEmpty()?"No pickup points available":points.size()+" pickup points");
+        renderMarkers();adapter.submit(points);status.setText(points.isEmpty()?"No pickup points available":points.size()+" pickup points");
     }
     @Override public void select(PickupPoint point){AppUi.message(this,point.name+" · "+point.address);}
     @Override public void directions(PickupPoint point){}
