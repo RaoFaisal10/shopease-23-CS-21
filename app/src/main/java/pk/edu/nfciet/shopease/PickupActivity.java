@@ -1,6 +1,16 @@
 package pk.edu.nfciet.shopease;
 
 import android.os.Bundle;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.CurrentLocationRequest;
+import com.google.android.gms.location.Priority;
+import com.google.android.gms.tasks.CancellationTokenSource;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.SupportMapFragment;
@@ -29,6 +39,16 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
     private View retry;
     private int request;
     private GoogleMap map;
+    private Location lastFix;
+    private CancellationTokenSource locationRequest;
+    private TextView locationStatus;
+    private View nearestButton;
+    private final ActivityResultLauncher<String[]> permissions=registerForActivityResult(
+        new ActivityResultContracts.RequestMultiplePermissions(), result->{
+            if(!alive())return;
+            if(hasLocationPermission()) findLocation();
+            else locationMessage("Location permission denied. You can still choose a point manually.");
+        });
     private TextView mapStatus;
     private FirebaseAuth.AuthStateListener listener;
     @Override protected void onCreate(Bundle state){
@@ -43,6 +63,12 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         adapter=new PickupAdapter(this);list.setAdapter(adapter);
         retry.setOnClickListener(v->load());
         listener=auth->{if(!sameSession())finish();}; FirebaseAuth.getInstance().addAuthStateListener(listener);
+        locationStatus=findViewById(R.id.locationStatus);
+        nearestButton=findViewById(R.id.findNearest);
+        nearestButton.setOnClickListener(v->{
+            if(!hasLocationPermission())permissions.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION});
+            else findLocation();
+        });
         setupMap();
         load();
     }
@@ -60,13 +86,46 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         }
         fragment.getMapAsync(ready->{
             if(!alive()) return;
-            map=ready; map.getUiSettings().setZoomControlsEnabled(true);
+            map=ready; enableBlueDot(); map.getUiSettings().setZoomControlsEnabled(true);
             map.getUiSettings().setMapToolbarEnabled(false);
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(31.4187,73.0791),12f));
             mapStatus.setText("Tap a marker to view the pickup point.");
             map.setOnInfoWindowClickListener(marker->{if(marker.getTag() instanceof PickupPoint)select((PickupPoint)marker.getTag());});
             renderMarkers();
         });
+    }
+    private boolean hasLocationPermission(){
+        return ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED
+            ||ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;
+    }
+    private void locationMessage(String message){
+        locationStatus.setVisibility(View.VISIBLE); locationStatus.setText(message); nearestButton.setEnabled(true);
+    }
+    private void enableBlueDot(){
+        if(map!=null&&hasLocationPermission())try{map.setMyLocationEnabled(true);map.getUiSettings().setMyLocationButtonEnabled(false);}catch(SecurityException ignored){}
+    }
+    private void findLocation(){
+        if(!alive()||!hasLocationPermission())return;
+        enableBlueDot();
+        if(locationRequest!=null)locationRequest.cancel();
+        CancellationTokenSource token=new CancellationTokenSource();locationRequest=token;
+        locationMessage("Finding your location…");nearestButton.setEnabled(false);
+        try{
+            CurrentLocationRequest query=new CurrentLocationRequest.Builder()
+                .setPriority(Priority.PRIORITY_BALANCED_POWER_ACCURACY).setMaxUpdateAgeMillis(30000L).setDurationMillis(15000L).build();
+            LocationServices.getFusedLocationProviderClient(this).getCurrentLocation(query,token.getToken())
+                .addOnSuccessListener(location->{
+                    if(!alive()||locationRequest!=token)return;
+                    if(location==null){locationMessage("Location unavailable. Enable location services or choose manually.");return;}
+                    lastFix=location; showNearest();
+                }).addOnFailureListener(error->{
+                    if(alive()&&locationRequest==token)locationMessage("Could not find your location. Choose manually or retry.");
+                });
+        }catch(SecurityException e){locationMessage("Location permission is unavailable. Choose manually.");}
+    }
+    private void showNearest(){
+        locationMessage("Location found. Your position is shown on the map.");
+        if(map!=null)map.animateCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(lastFix.getLatitude(),lastFix.getLongitude()),13f));
     }
     private void renderMarkers(){
         if(map==null)return;
@@ -107,5 +166,6 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
     }
     @Override public void select(PickupPoint point){AppUi.message(this,point.name+" · "+point.address);}
     @Override public void directions(PickupPoint point){}
+    @Override protected void onStop(){if(locationRequest!=null){locationRequest.cancel();locationRequest=null;if(nearestButton!=null)nearestButton.setEnabled(true);} if(map!=null)try{map.setMyLocationEnabled(false);}catch(SecurityException ignored){}super.onStop();}
     @Override protected void onDestroy(){request++;if(listener!=null)FirebaseAuth.getInstance().removeAuthStateListener(listener);super.onDestroy();}
 }

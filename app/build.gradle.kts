@@ -36,6 +36,7 @@ android {
 
 dependencies {
     implementation("com.google.android.gms:play-services-maps:20.1.0")
+    implementation("com.google.android.gms:play-services-location:21.4.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.fragment:fragment:1.8.9")
     implementation("com.google.android.material:material:1.13.0")
