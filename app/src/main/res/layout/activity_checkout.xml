@@ -25,6 +25,10 @@
      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
        android:text="01 / 02" android:textColor="@color/muted" android:fontFamily="sans-serif-bold" android:textSize="11sp"/>
    </LinearLayout>
+   <TextView android:id="@+id/tvCheckoutProfileHint" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_marginTop="8dp"
+      android:text="@string/checkout_profile_loading" android:textColor="@color/muted"
+      android:textSize="12sp" android:accessibilityLiveRegion="polite"/>
    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilName" style="@style/ShopTextField"
  android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Full name">
  <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName"
@@ -70,7 +74,7 @@
  </ScrollView>
  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
    android:orientation="vertical" android:paddingTop="13dp" android:paddingHorizontal="24dp"
-   android:paddingBottom="16dp" android:background="@color/white">
+   android:paddingBottom="16dp" android:background="@color/surface">
    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
     <TextView android:id="@+id/tvItems" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
       android:text="0 items" android:textColor="@color/muted" android:textSize="12sp"/>
@@ -90,9 +94,9 @@
    <com.google.android.material.button.MaterialButton android:id="@+id/btnPlaceOrder"
       android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp"
       android:text="Place order" android:textAllCaps="false" android:fontFamily="sans-serif-bold"
-      android:textSize="16sp" android:textColor="@color/white"
-      app:cornerRadius="18dp" app:backgroundTint="@color/brand_navy"
-      app:icon="@drawable/ic_a2_arrow" app:iconTint="@color/white" app:iconGravity="textEnd"/>
+      android:textSize="16sp" android:textColor="@color/action_foreground"
+      app:cornerRadius="18dp" app:backgroundTint="@color/action_background"
+      app:icon="@drawable/ic_a2_arrow" app:iconTint="@color/action_foreground" app:iconGravity="textEnd"/>
    <ProgressBar android:id="@+id/progress" android:layout_width="26dp" android:layout_height="26dp"
       android:layout_gravity="center_horizontal" android:layout_marginTop="7dp"
       android:indeterminateTint="@color/brand_orange" android:visibility="gone"/>

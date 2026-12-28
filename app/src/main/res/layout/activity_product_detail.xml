@@ -32,7 +32,7 @@
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
           android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
         <TextView android:id="@+id/tvPrice" android:layout_width="0dp" android:layout_height="wrap_content"
-          android:layout_weight="1" android:textColor="@color/brand_navy" android:textSize="23sp"
+          android:layout_weight="1" android:textColor="@color/link_text" android:textSize="23sp"
           android:fontFamily="sans-serif-black"/>
         <TextView android:id="@+id/tvStock" android:layout_width="wrap_content" android:layout_height="wrap_content"
           android:background="@drawable/bg_a2_success" android:paddingHorizontal="12dp" android:paddingVertical="8dp"
@@ -84,11 +84,11 @@
         android:textSize="13sp" android:textColor="@color/muted"/>
       <com.google.android.material.button.MaterialButton android:id="@+id/btnRetry"
          android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="16dp"
-         android:text="Try again" android:textAllCaps="false" app:backgroundTint="@color/brand_navy" app:cornerRadius="16dp"/>
+         android:text="Try again" android:textAllCaps="false" android:textColor="@color/action_foreground" app:backgroundTint="@color/action_background" app:cornerRadius="16dp"/>
   </LinearLayout>
  </FrameLayout>
  <LinearLayout android:id="@+id/bottomAction" android:layout_width="match_parent" android:layout_height="wrap_content"
-   android:visibility="gone" android:background="@color/white" android:paddingHorizontal="22dp"
+   android:visibility="gone" android:background="@color/surface" android:paddingHorizontal="22dp"
    android:paddingTop="13dp" android:paddingBottom="18dp" android:orientation="vertical">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
        android:gravity="center_vertical" android:orientation="horizontal">
@@ -106,8 +106,8 @@
     <com.google.android.material.button.MaterialButton android:id="@+id/btnAddToCart"
        android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp"
        android:text="Add to bag" android:textAllCaps="false" android:textSize="16sp"
-       android:fontFamily="sans-serif-bold" android:textColor="@color/white"
-       app:cornerRadius="18dp" app:backgroundTint="@color/brand_navy"
-       app:icon="@drawable/ic_a2_arrow" app:iconGravity="textEnd" app:iconTint="@color/white"/>
+       android:fontFamily="sans-serif-bold" android:textColor="@color/action_foreground"
+       app:cornerRadius="18dp" app:backgroundTint="@color/action_background"
+       app:icon="@drawable/ic_a2_arrow" app:iconGravity="textEnd" app:iconTint="@color/action_foreground"/>
  </LinearLayout>
 </LinearLayout>
