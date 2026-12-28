@@ -21,7 +21,7 @@
    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
      android:layout_weight="1" android:orientation="vertical">
       <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="@string/hero_kicker" android:textColor="#8B5D33" android:textSize="10sp"
+        android:text="@string/hero_kicker" android:textColor="@color/hero_kicker" android:textSize="10sp"
         android:fontFamily="sans-serif-bold" android:letterSpacing="0.18"/>
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/hero_headline" android:layout_marginTop="10dp"
@@ -64,15 +64,15 @@
         </com.google.android.material.textfield.TextInputLayout>
  <TextView android:id="@+id/tvForgot" android:layout_width="wrap_content" android:layout_height="wrap_content"
    android:layout_gravity="right" android:padding="9dp" android:layout_marginTop="1dp"
-   android:text="@string/forgot_password" android:textColor="@color/brand_navy"
+   android:text="@string/forgot_password" android:textColor="@color/link_text"
    android:fontFamily="sans-serif-bold" android:textSize="12sp"/>
  <com.google.android.material.button.MaterialButton android:id="@+id/btnLogin"
    android:layout_width="match_parent" android:layout_height="59dp"
    android:layout_marginTop="10dp" android:text="@string/log_in"
    android:textAllCaps="false" android:fontFamily="sans-serif-bold" android:textSize="16sp"
-   android:textColor="@color/white" app:cornerRadius="19dp"
-   app:backgroundTint="@color/brand_navy" app:icon="@drawable/ic_arrow_right"
-   app:iconGravity="textEnd" app:iconPadding="16dp" app:iconTint="@color/white"/>
+   android:textColor="@color/action_foreground" app:cornerRadius="19dp"
+   app:backgroundTint="@color/action_background" app:icon="@drawable/ic_arrow_right"
+   app:iconGravity="textEnd" app:iconPadding="16dp" app:iconTint="@color/action_foreground"/>
  <ProgressBar android:id="@+id/progress" android:layout_width="26dp" android:layout_height="26dp"
    android:layout_gravity="center_horizontal" android:layout_marginTop="9dp"
    android:indeterminateTint="@color/brand_orange" android:visibility="gone"/>
@@ -81,7 +81,7 @@
   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
    android:text="@string/no_account" android:textColor="@color/muted" android:textSize="13sp"/>
   <TextView android:id="@+id/tvGoToSignUp" android:layout_width="wrap_content" android:layout_height="wrap_content"
-   android:padding="8dp" android:text="@string/sign_up_link" android:textColor="@color/brand_navy"
+   android:padding="8dp" android:text="@string/sign_up_link" android:textColor="@color/link_text"
    android:textSize="13sp" android:fontFamily="sans-serif-bold"/>
  </LinearLayout>
  </LinearLayout>

@@ -1,16 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <style name="Theme.ShopEase" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-    <item name="colorPrimary">@color/brand_navy</item>
-    <item name="colorPrimaryVariant">@color/ink</item>
-    <item name="colorOnPrimary">@color/white</item>
+    <item name="colorPrimary">@color/primary_action</item>
+    <item name="colorPrimaryVariant">@color/primary_variant</item>
+    <item name="colorOnPrimary">@color/on_primary_action</item>
     <item name="colorSecondary">@color/brand_orange</item>
     <item name="colorOnSecondary">@color/brand_navy</item>
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/ink</item>
+    <item name="android:colorBackground">@color/canvas</item>
+    <item name="colorError">@color/error_text</item>
+    <item name="colorControlNormal">@color/muted</item>
+    <item name="android:textColorPrimary">@color/ink</item>
+    <item name="android:textColorSecondary">@color/muted</item>
     <item name="android:fontFamily">sans-serif</item>
-    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
     <item name="android:statusBarColor">@color/canvas</item>
     <item name="android:navigationBarColor">@color/canvas</item>
-    <item name="android:windowLightNavigationBar">true</item>
+    <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
     <item name="android:windowActionModeOverlay">true</item>
     <item name="android:windowBackground">@color/canvas</item>
   </style>
@@ -24,10 +31,14 @@
     <item name="boxCornerRadiusBottomEnd">18dp</item>
     <item name="boxCornerRadiusBottomStart">18dp</item>
     <item name="hintTextColor">@color/muted</item>
+    <item name="errorTextColor">@color/error_text</item>
+    <item name="endIconTint">@color/muted</item>
   </style>
   <style name="ShopQuantityButton" parent="Widget.MaterialComponents.Button.TextButton">
     <item name="android:minWidth">0dp</item>
     <item name="android:minHeight">0dp</item>
     <item name="rippleColor">@color/pale_orange</item>
   </style>
+  <style name="ShopProfileRetry" parent="Widget.MaterialComponents.Button.OutlinedButton"/>
+  <style name="ShopSettingsButton" parent="Widget.MaterialComponents.Button.TextButton"/>
 </resources>

@@ -3,7 +3,8 @@ package pk.edu.nfciet.shopease;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
+import android.content.res.Configuration;
+import android.view.View;
 import android.widget.Toast;
 import com.google.firebase.FirebaseApp;
 
@@ -11,18 +12,25 @@ import com.google.firebase.FirebaseApp;
 public final class AppUi {
     private AppUi() { }
 
+    /** Standard screens respect the current DayNight resource configuration. */
     public static void lightBars(Activity activity) {
-        activity.getWindow().setStatusBarColor(Color.rgb(250, 248, 244));
-        activity.getWindow().setNavigationBarColor(Color.rgb(250, 248, 244));
-        activity.getWindow().getDecorView().setSystemUiVisibility(
-                android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
-                android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        boolean night = (activity.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        setBars(activity, activity.getColor(R.color.canvas), !night);
     }
 
+    /** The original navy splash is intentionally dark in either appearance. */
     public static void darkBars(Activity activity) {
-        activity.getWindow().setStatusBarColor(Color.rgb(20, 34, 61));
-        activity.getWindow().setNavigationBarColor(Color.rgb(20, 34, 61));
-        activity.getWindow().getDecorView().setSystemUiVisibility(0);
+        setBars(activity, activity.getColor(R.color.splash_bar), false);
+    }
+
+    private static void setBars(Activity activity, int color, boolean light) {
+        activity.getWindow().setStatusBarColor(color);
+        activity.getWindow().setNavigationBarColor(color);
+        View decor = activity.getWindow().getDecorView();
+        int mask = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        int flags = decor.getSystemUiVisibility();
+        decor.setSystemUiVisibility(light ? flags | mask : flags & ~mask);
     }
 
     /** Null when google-services.json is not configured; never fake a successful login. */

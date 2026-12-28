@@ -19,7 +19,7 @@
    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
        android:text="@string/signup_kicker" android:letterSpacing="0.16" android:fontFamily="sans-serif-bold"
-       android:textColor="#A87832" android:textSize="10sp"/>
+       android:textColor="@color/signup_kicker" android:textSize="10sp"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
        android:layout_marginTop="9dp" android:text="@string/signup_headline" android:textColor="@color/ink"
        android:fontFamily="sans-serif-black" android:textSize="35sp" android:letterSpacing="-0.035"/>
@@ -89,8 +89,8 @@
    android:layout_width="match_parent" android:layout_height="59dp"
    android:layout_marginTop="21dp" android:text="@string/sign_up"
    android:textAllCaps="false" android:fontFamily="sans-serif-bold" android:textSize="16sp"
-   android:textColor="@color/white" app:cornerRadius="19dp" app:backgroundTint="@color/brand_navy"
-   app:icon="@drawable/ic_arrow_right" app:iconGravity="textEnd" app:iconPadding="16dp" app:iconTint="@color/white"/>
+   android:textColor="@color/action_foreground" app:cornerRadius="19dp" app:backgroundTint="@color/action_background"
+   app:icon="@drawable/ic_arrow_right" app:iconGravity="textEnd" app:iconPadding="16dp" app:iconTint="@color/action_foreground"/>
   <ProgressBar android:id="@+id/progress" android:layout_width="26dp" android:layout_height="26dp"
     android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
     android:indeterminateTint="@color/brand_orange" android:visibility="gone"/>
@@ -99,7 +99,7 @@
    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
      android:text="@string/have_account" android:textColor="@color/muted" android:textSize="13sp"/>
    <TextView android:id="@+id/tvGoToLogin" android:layout_width="wrap_content" android:layout_height="wrap_content"
-     android:text="@string/log_in" android:textColor="@color/brand_navy" android:textSize="13sp"
+     android:text="@string/log_in" android:textColor="@color/link_text" android:textSize="13sp"
      android:fontFamily="sans-serif-bold" android:padding="8dp"/>
   </LinearLayout>
  </LinearLayout>

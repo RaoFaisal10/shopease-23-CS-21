@@ -1,6 +1,9 @@
 package pk.edu.nfciet.shopease;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -36,6 +39,13 @@ public class CheckoutActivity extends AppCompatActivity {
     private boolean placing;
     private boolean loaded;
     private long subtotal;
+    private String checkoutUid;
+    private CheckoutAutofill autofill;
+    private boolean fillingProfile, watchingFields, profileResolved, active;
+    private long profileRequest, cartRequest;
+    private final TextWatcher[] editWatchers = new TextWatcher[CheckoutAutofill.FIELD_COUNT];
+    private TextView profileHint;
+    private FirebaseAuth.AuthStateListener sessionListener;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,26 +65,97 @@ public class CheckoutActivity extends AppCompatActivity {
         itemCount = findViewById(R.id.tvItems);
         deliveryLabel = findViewById(R.id.tvDelivery);
         String uid = FirebaseAuth.getInstance().getUid();
+        checkoutUid = uid;
+        // A restored checkout must never display a previous account's shipping draft.
+        if (savedInstanceState != null && !uid.equals(savedInstanceState.getString("checkout.uid"))) {
+            AppUi.goAndClear(this, ProductListActivity.class); return;
+        }
+        autofill = new CheckoutAutofill(savedInstanceState == null ? 0 : savedInstanceState.getInt("checkout.edits", 0));
+        profileResolved = savedInstanceState != null && savedInstanceState.getBoolean("checkout.profileResolved", false);
+        profileHint = findViewById(R.id.tvCheckoutProfileHint);
         cartRef = db.collection("carts").document(uid).collection("items");
         placeButton.setOnClickListener(v -> placeOrder());
-        // Keep the user's name in Firestore, not a hardcoded form default.
-        db.collection("users").document(uid).get().addOnSuccessListener(this, snapshot -> {
-            String storedName = snapshot.getString("name");
-            if (storedName != null && name.getText() != null && name.getText().length() == 0) name.setText(storedName);
-        });
+    }
+    private TextInputEditText[] shippingFields() { return new TextInputEditText[]{name, phone, city, address}; }
+    private boolean sameSession() { return checkoutUid != null && checkoutUid.equals(FirebaseAuth.getInstance().getUid()); }
+    private boolean currentScreen() { return active && sameSession() && !isFinishing() && !isDestroyed(); }
+    private void leaveChangedSession() {
+        if (!sameSession()) AppUi.goAndClear(this, LoginActivity.class);
     }
     @Override protected void onResume() {
         super.onResume();
-        if (cartRef != null && !placing) refreshCart();
+        if (cartRef == null) return;
+        if (!sameSession()) { leaveChangedSession(); return; }
+        active = true;
+        // Android restores EditText values before onResume. Attach watchers only after restoration.
+        if (!watchingFields) {
+            TextInputEditText[] fields = shippingFields();
+            for (int i = 0; i < fields.length; i++) {
+                final int field = i;
+                editWatchers[i] = new TextWatcher() {
+                    @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+                    @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        if (!fillingProfile) autofill.edited(field);
+                    }
+                    @Override public void afterTextChanged(Editable s) { }
+                };
+                fields[i].addTextChangedListener(editWatchers[i]);
+            }
+            watchingFields = true;
+        }
+        sessionListener = auth -> { if (active && !sameSession()) leaveChangedSession(); };
+        FirebaseAuth.getInstance().addAuthStateListener(sessionListener);
+        if (!profileResolved) loadSavedProfile();
+        else profileHint.setText(R.string.checkout_profile_editable);
+        if (!placing) refreshCart();
+    }
+    @Override protected void onPause() {
+        active = false; profileRequest++; cartRequest++;
+        if (sessionListener != null) FirebaseAuth.getInstance().removeAuthStateListener(sessionListener);
+        sessionListener = null;
+        super.onPause();
+    }
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (autofill != null) {
+            out.putString("checkout.uid", checkoutUid);
+            out.putInt("checkout.edits", autofill.mask());
+            out.putBoolean("checkout.profileResolved", profileResolved);
+        }
+    }
+    private void loadSavedProfile() {
+        final long request = ++profileRequest;
+        profileHint.setText(R.string.checkout_profile_loading);
+        new FirebaseProfileStore().load(checkoutUid, (profile, error) -> {
+            if (request != profileRequest || !currentScreen()) return;
+            if (error != null || profile == null) {
+                profileHint.setText(R.string.checkout_profile_unavailable);
+                return; // Manual checkout remains available. Retry on next resume.
+            }
+            profileResolved = true;
+            TextInputEditText[] fields = shippingFields();
+            String[] saved = {profile.name, profile.phone, profile.city, profile.address};
+            fillingProfile = true;
+            try {
+                for (int i = 0; i < fields.length; i++) {
+                    String current = fields[i].getText() == null ? "" : fields[i].getText().toString();
+                    if (autofill.shouldFill(i, current, saved[i])) fields[i].setText(saved[i]);
+                }
+            } finally { fillingProfile = false; }
+            profileHint.setText(R.string.checkout_profile_editable);
+        });
     }
     private void refreshCart() {
         loaded = false;
         placeButton.setEnabled(false);
         summary.setText("Refreshing your bag…");
+        final long request = ++cartRequest;
         cartRef.get(Source.SERVER).addOnSuccessListener(this, snap -> {
+            if (request != cartRequest || !currentScreen() || placing) return;
             applyCartSnapshot(snap);
             if (cartDocs.isEmpty()) AppUi.message(this, "Your bag is empty. Add something first.");
         }).addOnFailureListener(this, e -> {
+            if (request != cartRequest || !currentScreen() || placing) return;
             FirestoreUiErrors.log("Read checkout cart", e);
             summary.setText("Bag unavailable — return to your bag to retry.");
             new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
@@ -122,11 +203,13 @@ public class CheckoutActivity extends AppCompatActivity {
     }
     private void placeOrder() {
         if (placing || !loaded) return;
+        if (!sameSession()) { leaveChangedSession(); return; }
         if (!validate()) return;
         if (cartDocs.isEmpty() || subtotal == 0) { AppUi.message(this, "Your bag is empty"); return; }
         setPlacing(true); // blocks a second tap during server re-check and batch commit
         // Re-read from the server before placing, so the cart snapshot is not stale.
         cartRef.get(Source.SERVER).addOnSuccessListener(this, latest -> {
+            if (!sameSession()) { setPlacing(false); leaveChangedSession(); return; }
             applyCartSnapshot(latest);
             if (cartDocs.isEmpty() || subtotal <= 0) {
                 setPlacing(false);
@@ -141,7 +224,7 @@ public class CheckoutActivity extends AppCompatActivity {
     }
     private void commitOrder() {
         String uid = FirebaseAuth.getInstance().getUid();
-        if (uid == null) { setPlacing(false); AppUi.goAndClear(this, LoginActivity.class); return; }
+        if (uid == null || !uid.equals(checkoutUid)) { setPlacing(false); AppUi.goAndClear(this, LoginActivity.class); return; }
         List<Map<String, Object>> items = new ArrayList<>();
         for (DocumentSnapshot doc : cartDocs) {
             Long unit = doc.getLong("price"), qty = doc.getLong("quantity");
@@ -167,10 +250,18 @@ public class CheckoutActivity extends AppCompatActivity {
         DocumentReference orderRef = db.collection("orders").document();
         batch.set(orderRef, order);
         for (DocumentSnapshot doc : cartDocs) batch.delete(doc.getReference());
-        batch.commit().addOnSuccessListener(this, unused -> {
+        Context appContext = getApplicationContext();
+        String confirmedOrderId = orderRef.getId();
+        // The notification listener is not activity-scoped: a committed order can finish while
+        // the checkout screen is stopped or rotating. The UI listener remains lifecycle-scoped.
+        batch.commit().addOnSuccessListener(unused ->
+                OrderNotifier.show(appContext, uid, confirmedOrderId))
+                .addOnSuccessListener(this, unused -> {
+            if (!sameSession()) { leaveChangedSession(); return; }
             AppUi.message(this, "Order placed! ID: " + orderRef.getId());
             AppUi.goAndClear(this, ProductListActivity.class);
         }).addOnFailureListener(this, error -> {
+            if (!sameSession()) { leaveChangedSession(); return; }
             setPlacing(false);
             AppUi.message(this, error.getLocalizedMessage() == null ? "Order failed. Try again." : error.getLocalizedMessage());
         });

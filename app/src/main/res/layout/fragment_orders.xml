@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas" android:paddingHorizontal="16dp">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp">
+  <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/orders_kicker" android:textColor="@color/accent_deep" android:textSize="10sp" android:fontFamily="sans-serif-bold" android:letterSpacing="0.1"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/orders_title" android:textColor="@color/ink" android:fontFamily="sans-serif-black" android:textSize="28sp"/>
+  </LinearLayout>
+  <com.google.android.material.button.MaterialButton android:id="@+id/ordersRefresh" style="@style/ShopProfileRetry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/orders_refresh" android:textAllCaps="false" android:textColor="@color/link_text"/>
+ </LinearLayout>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/orders_subtitle" android:textColor="@color/muted" android:textSize="13sp" android:layout_marginBottom="8dp"/>
+ <ProgressBar android:id="@+id/ordersProgress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:indeterminateTint="@color/brand_orange" android:visibility="gone"/>
+ <TextView android:id="@+id/ordersMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="12dp" android:textColor="@color/muted" android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+ <com.google.android.material.button.MaterialButton android:id="@+id/ordersRetry" style="@style/ShopProfileRetry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="@string/profile_retry" android:textColor="@color/link_text" android:visibility="gone"/>
+ <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvOrders" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingBottom="12dp" android:clipToPadding="false"/>
+</LinearLayout>

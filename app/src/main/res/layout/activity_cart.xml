@@ -32,8 +32,8 @@
       android:textSize="13sp" android:textColor="@color/muted"/>
     <com.google.android.material.button.MaterialButton android:id="@+id/btnBrowse"
       android:layout_width="wrap_content" android:layout_height="50dp" android:layout_marginTop="20dp"
-      android:text="Explore collection" android:textAllCaps="false" android:textColor="@color/white"
-      app:backgroundTint="@color/brand_navy" app:cornerRadius="16dp"/>
+      android:text="Explore collection" android:textAllCaps="false" android:textColor="@color/action_foreground"
+      app:backgroundTint="@color/action_background" app:cornerRadius="16dp"/>
   </LinearLayout>
   <ProgressBar android:id="@+id/progress" android:layout_width="38dp" android:layout_height="38dp"
    android:layout_gravity="center" android:indeterminateTint="@color/brand_orange"/>
@@ -52,12 +52,12 @@
     <com.google.android.material.button.MaterialButton android:id="@+id/btnCartRetry"
         android:layout_width="wrap_content" android:layout_height="48dp"
         android:layout_marginTop="18dp" android:text="Try again" android:textAllCaps="false"
-        android:textColor="@color/white" app:cornerRadius="15dp"
-        app:backgroundTint="@color/brand_navy"/>
+        android:textColor="@color/action_foreground" app:cornerRadius="15dp"
+        app:backgroundTint="@color/action_background"/>
   </LinearLayout>
  </FrameLayout>
  <com.google.android.material.card.MaterialCardView android:id="@+id/summaryPanel"
-   android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/white"
+   android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/surface"
    app:cardCornerRadius="22dp" app:cardElevation="3dp" android:layout_marginHorizontal="13dp" android:layout_marginBottom="10dp">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
      android:paddingHorizontal="18dp" android:paddingTop="17dp" android:paddingBottom="16dp">
@@ -85,8 +85,8 @@
     <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckout"
        android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="13dp"
        android:text="Continue to checkout" android:textAllCaps="false" android:fontFamily="sans-serif-bold"
-       android:textSize="15sp" android:textColor="@color/white" app:cornerRadius="17dp"
-       app:backgroundTint="@color/brand_navy" app:icon="@drawable/ic_a2_arrow" app:iconGravity="textEnd" app:iconTint="@color/white"/>
+       android:textSize="15sp" android:textColor="@color/action_foreground" app:cornerRadius="17dp"
+       app:backgroundTint="@color/action_background" app:icon="@drawable/ic_a2_arrow" app:iconGravity="textEnd" app:iconTint="@color/action_foreground"/>
   </LinearLayout>
  </com.google.android.material.card.MaterialCardView>
 </LinearLayout>
