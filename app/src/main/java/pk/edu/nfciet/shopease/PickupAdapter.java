@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 final class PickupAdapter extends RecyclerView.Adapter<PickupAdapter.Holder> {
     interface Actions { void select(PickupPoint point); void directions(PickupPoint point); }
@@ -21,6 +22,10 @@ final class PickupAdapter extends RecyclerView.Adapter<PickupAdapter.Holder> {
     @Override public void onBindViewHolder(@NonNull Holder h,int position){
         PickupPoint p=rows.get(position);
         h.name.setText(p.name); h.address.setText(p.address);
+        h.distance.setVisibility(p.distance>=0?View.VISIBLE:View.GONE);
+        h.distance.setText(p.distance>=0?String.format(Locale.ENGLISH,"%s%.2f km",position==0?"Nearest · ":"",p.distance/1000f):"");
+        h.directions.setVisibility(View.VISIBLE);
+        h.directions.setOnClickListener(v->actions.directions(p));
         h.select.setOnClickListener(v->actions.select(p));
         h.itemView.setOnClickListener(v->actions.select(p));
     }

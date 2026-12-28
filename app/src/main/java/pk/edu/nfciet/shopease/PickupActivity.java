@@ -86,7 +86,7 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         }
         fragment.getMapAsync(ready->{
             if(!alive()) return;
-            map=ready; enableBlueDot(); map.getUiSettings().setZoomControlsEnabled(true);
+            map=ready; if(lastFix!=null)enableBlueDot(); map.getUiSettings().setZoomControlsEnabled(true);
             map.getUiSettings().setMapToolbarEnabled(false);
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(31.4187,73.0791),12f));
             mapStatus.setText("Tap a marker to view the pickup point.");
@@ -124,8 +124,23 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         }catch(SecurityException e){locationMessage("Location permission is unavailable. Choose manually.");}
     }
     private void showNearest(){
-        locationMessage("Location found. Your position is shown on the map.");
-        if(map!=null)map.animateCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(lastFix.getLatitude(),lastFix.getLongitude()),13f));
+        if(lastFix==null)return;
+        for(PickupPoint p:points){
+            float[] result=new float[1];
+            Location.distanceBetween(lastFix.getLatitude(),lastFix.getLongitude(),p.lat,p.lng,result);
+            p.distance=result[0];
+        }
+        points.sort((a,b)->{int c=Float.compare(a.distance,b.distance);return c==0?a.name.compareToIgnoreCase(b.name):c;});
+        refreshPoints();
+        if(points.isEmpty()){locationMessage("Location found; no pickup points available.");return;}
+        PickupPoint nearest=points.get(0);
+        locationMessage(String.format(java.util.Locale.ENGLISH,"Nearest: %s · %.2f km (straight-line)",nearest.name,nearest.distance/1000f));
+        if(map!=null){
+            LatLngBounds bounds=new LatLngBounds.Builder()
+                .include(new LatLng(lastFix.getLatitude(),lastFix.getLongitude()))
+                .include(new LatLng(nearest.lat,nearest.lng)).build();
+            findViewById(R.id.pickupMap).post(()->{if(alive()&&map!=null)try{map.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds,48));}catch(IllegalStateException ignored){}});
+        }
     }
     private void renderMarkers(){
         if(map==null)return;
@@ -137,6 +152,7 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
                 .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE)));
             if(marker!=null)marker.setTag(p);
         }
+        if(lastFix!=null) return;
         if(points.size()==1)map.animateCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(points.get(0).lat,points.get(0).lng),15f));
         else if(points.size()>1){
             LatLngBounds area=bounds.build();
@@ -154,7 +170,7 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
                 if(!alive()||token!=request)return;
                 points.clear();for(var doc:snap.getDocuments()){PickupPoint p=PickupPoint.from(doc);if(p!=null)points.add(p);}
                 points.sort((a,b)->a.name.compareToIgnoreCase(b.name));
-                refreshPoints();
+                if(lastFix!=null)showNearest();else refreshPoints();
                 if(points.isEmpty())retry.setVisibility(View.VISIBLE);
             }).addOnFailureListener(error->{
                 if(!alive()||token!=request)return;
@@ -165,7 +181,7 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
         renderMarkers();adapter.submit(points);status.setText(points.isEmpty()?"No pickup points available":points.size()+" pickup points");
     }
     @Override public void select(PickupPoint point){AppUi.message(this,point.name+" · "+point.address);}
-    @Override public void directions(PickupPoint point){}
+    @Override public void directions(PickupPoint point){PickupDirections.open(this,point.lat,point.lng,point.name);}
     @Override protected void onStop(){if(locationRequest!=null){locationRequest.cancel();locationRequest=null;if(nearestButton!=null)nearestButton.setEnabled(true);} if(map!=null)try{map.setMyLocationEnabled(false);}catch(SecurityException ignored){}super.onStop();}
     @Override protected void onDestroy(){request++;if(listener!=null)FirebaseAuth.getInstance().removeAuthStateListener(listener);super.onDestroy();}
 }
