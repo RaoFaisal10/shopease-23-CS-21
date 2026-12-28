@@ -5,6 +5,7 @@
     <application android:name=".ShopEaseApp" android:allowBackup="false" android:label="@string/app_name"
         android:icon="@drawable/ic_shop_logo" android:roundIcon="@drawable/ic_shop_logo"
         android:supportsRtl="true" android:theme="@style/Theme.ShopEase">
+        <activity android:name=".PickupActivity" android:exported="false" />
         <activity android:name=".CheckoutActivity" android:exported="false" />
         <activity android:name=".CartActivity" android:exported="false" />
         <activity android:name=".ProductDetailActivity" android:exported="false" />

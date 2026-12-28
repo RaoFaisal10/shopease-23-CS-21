@@ -17,10 +17,23 @@
    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
      android:layout_marginTop="6dp" android:text="A few details and your order is placed."
      android:textColor="@color/muted" android:textSize="13sp"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+       android:text="DELIVERY METHOD" android:textColor="@color/accent_deep" android:fontFamily="sans-serif-bold"/>
+   <RadioGroup android:id="@+id/deliveryChoice" android:layout_width="match_parent" android:layout_height="wrap_content">
+       <RadioButton android:id="@+id/deliveryHome" android:layout_width="match_parent" android:layout_height="wrap_content"
+           android:text="Home delivery" android:textColor="@color/ink" android:checked="true"/>
+       <RadioButton android:id="@+id/deliveryPickup" android:layout_width="match_parent" android:layout_height="wrap_content"
+           android:text="Store pickup · Free" android:textColor="@color/ink"/>
+   </RadioGroup>
+   <com.google.android.material.button.MaterialButton android:id="@+id/choosePickup" android:layout_width="match_parent"
+       android:layout_height="wrap_content" android:text="Choose pickup point" android:textAllCaps="false"
+       android:visibility="gone" android:textColor="@color/on_primary_action" app:backgroundTint="@color/primary_action"/>
+   <TextView android:id="@+id/chosenPickup" android:layout_width="match_parent" android:layout_height="wrap_content"
+       android:textColor="@color/ink" android:visibility="gone" android:paddingVertical="8dp"/>
    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
      android:layout_marginTop="24dp" android:gravity="center_vertical">
      <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-       android:text="DELIVERY ADDRESS" android:textColor="@color/accent_deep" android:letterSpacing="0.12"
+       android:text="CONTACT DETAILS" android:textColor="@color/accent_deep" android:letterSpacing="0.12"
        android:fontFamily="sans-serif-bold" android:textSize="10sp"/>
      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
        android:text="01 / 02" android:textColor="@color/muted" android:fontFamily="sans-serif-bold" android:textSize="11sp"/>

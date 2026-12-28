@@ -5,6 +5,10 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    match /pickupPoints/{id} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
     // Store catalog is created by the project owner in Firebase Console.
     match /products/{id} {
       allow read: if request.auth != null;

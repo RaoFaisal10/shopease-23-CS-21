@@ -1,6 +1,8 @@
 package pk.edu.nfciet.shopease;
 
 import android.content.Context;
+import android.content.Intent;
+import android.widget.RadioGroup;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -37,6 +39,10 @@ public class CheckoutActivity extends AppCompatActivity {
     private CollectionReference cartRef;
     private List<DocumentSnapshot> cartDocs = new ArrayList<>();
     private boolean placing;
+    private boolean pickup;
+    private RadioGroup deliveryChoice;
+    private MaterialButton choosePickup;
+    private TextView chosenPickup;
     private boolean loaded;
     private long subtotal;
     private String checkoutUid;
@@ -75,6 +81,18 @@ public class CheckoutActivity extends AppCompatActivity {
         profileHint = findViewById(R.id.tvCheckoutProfileHint);
         cartRef = db.collection("carts").document(uid).collection("items");
         placeButton.setOnClickListener(v -> placeOrder());
+        deliveryChoice=findViewById(R.id.deliveryChoice);
+        choosePickup=findViewById(R.id.choosePickup);chosenPickup=findViewById(R.id.chosenPickup);
+        deliveryChoice.setOnCheckedChangeListener((g,id)->{pickup=id==R.id.deliveryPickup;updateDelivery();});
+        choosePickup.setOnClickListener(v->startActivity(new Intent(this,PickupActivity.class)));
+        updateDelivery();
+    }
+    private void updateDelivery(){
+        cityWrap.setVisibility(pickup?View.GONE:View.VISIBLE);
+        addressWrap.setVisibility(pickup?View.GONE:View.VISIBLE);
+        choosePickup.setVisibility(pickup?View.VISIBLE:View.GONE);
+        if(loaded){summary.setText(ShopMoney.rs(subtotal+(pickup?0:ShopMoney.delivery(subtotal))));
+            deliveryLabel.setText(pickup?"Free":ShopMoney.deliveryLabel(subtotal));}
     }
     private TextInputEditText[] shippingFields() { return new TextInputEditText[]{name, phone, city, address}; }
     private boolean sameSession() { return checkoutUid != null && checkoutUid.equals(FirebaseAuth.getInstance().getUid()); }
@@ -179,8 +197,7 @@ public class CheckoutActivity extends AppCompatActivity {
         }
         loaded = true;
         itemCount.setText(items + (items == 1 ? " item" : " items"));
-        summary.setText(ShopMoney.rs(subtotal + ShopMoney.delivery(subtotal)));
-        deliveryLabel.setText(ShopMoney.deliveryLabel(subtotal));
+        updateDelivery();
         placeButton.setEnabled(!placing && subtotal > 0 && !cartDocs.isEmpty());
     }
 
@@ -191,6 +208,7 @@ public class CheckoutActivity extends AppCompatActivity {
         nameWrap.setError(null); phoneWrap.setError(null); cityWrap.setError(null); addressWrap.setError(null);
         if (value(name).isEmpty()) { nameWrap.setError("Enter your full name"); name.requestFocus(); return false; }
         if (!value(phone).matches("03\\d{9}")) { phoneWrap.setError("Enter 11 digits starting with 03"); phone.requestFocus(); return false; }
+        if(pickup){AppUi.message(this,"Pickup selection will be available in the next milestone");return false;}
         if (value(city).isEmpty()) { cityWrap.setError("Enter your city"); city.requestFocus(); return false; }
         if (value(address).isEmpty()) { addressWrap.setError("Enter your street address"); address.requestFocus(); return false; }
         return true;

@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="@color/canvas" app:title="Pickup points" app:titleTextColor="@color/ink"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp">
+        <TextView android:id="@+id/pickupStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp"
+            android:text="Loading pickup points…" android:textColor="@color/muted" android:textSize="14sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/pickupRetry" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Retry" android:textAllCaps="false" android:visibility="gone"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/pickupList" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="16dp" android:clipToPadding="false"/>
+</LinearLayout>
