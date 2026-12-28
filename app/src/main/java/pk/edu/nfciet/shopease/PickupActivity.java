@@ -1,6 +1,7 @@
 package pk.edu.nfciet.shopease;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.location.Location;
@@ -180,7 +181,12 @@ public final class PickupActivity extends AppCompatActivity implements PickupAda
     private void refreshPoints(){
         renderMarkers();adapter.submit(points);status.setText(points.isEmpty()?"No pickup points available":points.size()+" pickup points");
     }
-    @Override public void select(PickupPoint point){AppUi.message(this,point.name+" · "+point.address);}
+    @Override public void select(PickupPoint point){
+        if(!alive())return;
+        Intent result=new Intent().putExtra("id",point.id).putExtra("name",point.name).putExtra("address",point.address)
+            .putExtra("lat",point.lat).putExtra("lng",point.lng);
+        setResult(RESULT_OK,result);finish();
+    }
     @Override public void directions(PickupPoint point){PickupDirections.open(this,point.lat,point.lng,point.name);}
     @Override protected void onStop(){if(locationRequest!=null){locationRequest.cancel();locationRequest=null;if(nearestButton!=null)nearestButton.setEnabled(true);} if(map!=null)try{map.setMyLocationEnabled(false);}catch(SecurityException ignored){}super.onStop();}
     @Override protected void onDestroy(){request++;if(listener!=null)FirebaseAuth.getInstance().removeAuthStateListener(listener);super.onDestroy();}

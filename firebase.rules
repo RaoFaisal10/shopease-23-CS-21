@@ -21,7 +21,8 @@ service cloud.firestore {
     // Customers create and read their own orders, not someone else's.
     match /orders/{orderId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow get: if request.auth != null && (!exists(/databases/$(database)/documents/orders/$(orderId)) || resource.data.userId == request.auth.uid);
+      allow list: if request.auth != null && resource.data.userId == request.auth.uid;
     }
   }
 }
