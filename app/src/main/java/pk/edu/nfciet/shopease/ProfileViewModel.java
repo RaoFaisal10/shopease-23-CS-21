@@ -7,6 +7,7 @@ import java.util.Objects;
 
 /** View-scoped UI observer, rotation-retained state; no Activity or View is stored in the model. */
 public final class ProfileViewModel extends ViewModel {
+    public ProfileViewModel() {}
     enum State { SIGNED_OUT, LOADING, LOAD_ERROR, READY, SAVING, SAVED, SAVE_ERROR }
     interface Completion<T> { void done(T value, Exception error); }
     interface Store {
@@ -25,7 +26,7 @@ public final class ProfileViewModel extends ViewModel {
         Map<String, Object> toMap() {
             Map<String, Object> data = new LinkedHashMap<>();
             data.put("name", name); data.put("phone", phone);
-            data.put("city", city); data.put("address", address);
+
             return data;
         }
     }

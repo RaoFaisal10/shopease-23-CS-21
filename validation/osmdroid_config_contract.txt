@@ -1,0 +1,3 @@
+PASS: corrected actual configuration block type-checks against documented signature model
+PASS: previous declaration reproduces incompatible type error (negative control)
+Scope: javac signature model only; Android SDK and actual osmdroid AAR are not used.

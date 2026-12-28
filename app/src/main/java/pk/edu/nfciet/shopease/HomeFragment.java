@@ -148,7 +148,7 @@ public class HomeFragment extends Fragment {
         FirebaseFirestore.getInstance().collection("users").document(uid).get()
                 .addOnSuccessListener(snapshot -> {
                     if (request != greetingRequest || !isCurrent(requestedView, uid)) return;
-                    String name = snapshot.getString("name");
+                    String name = DeliveryAddress.text(snapshot.get("name"));
                     if (name != null && !name.trim().isEmpty()) {
                         String first = name.trim().split("\\s+")[0];
                         greeting.setText("GOOD TO SEE YOU, " + first.toUpperCase(Locale.ROOT));

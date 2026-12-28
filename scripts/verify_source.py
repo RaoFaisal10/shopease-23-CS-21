@@ -27,12 +27,12 @@ missing=[]
 for f in all_xml:
  data=f.read_text()
  for kind,name in re.findall(r'@(?!(?:android:|\+))(string|color|drawable|layout|style|id)/([a-zA-Z0-9_.]+)',data):
-  if name not in names[kind]:missing.append((f.name,kind,name))
+  if name not in names[kind] and not (kind=="style" and name.startswith(("Widget.MaterialComponents.","TextAppearance.MaterialComponents.","ThemeOverlay.MaterialComponents."))):missing.append((f.name,kind,name))
 report('Android resource references',not missing,f'{len(missing)} missing: {missing[:10]}')
 java=list((root/'app/src/main/java').rglob('*.java'))
 java_source='\n'.join(f.read_text() for f in java)
 missing_java=[]
-for kind,name in re.findall(r'R\.(string|id|drawable|layout)\.([A-Za-z_][A-Za-z_0-9]*)',java_source):
+for kind,name in re.findall(r'(?<![.\w])R\.(string|id|drawable|layout)\.([A-Za-z_][A-Za-z_0-9]*)',java_source):
  if name not in names[kind]: missing_java.append((kind,name))
 report('Java R.* resource references',not missing_java,f'{len(missing_java)} missing {missing_java}')
 # Java grammar
@@ -42,11 +42,8 @@ public class JavaSyntaxCheck {public static void main(String[] args) throws Exce
 '''
 with tempfile.TemporaryDirectory() as tmp:
  p=Path(tmp)/'JavaSyntaxCheck.java';p.write_text(parser_java)
- r=subprocess.run(['javac',str(p)],capture_output=True,text=True)
- if r.returncode!=0:report('Java parser preparation',False,r.stderr)
- else:
-  out=subprocess.run(['java','-cp',tmp,'JavaSyntaxCheck']+[str(p) for p in java],capture_output=True,text=True)
-  report('Java syntax parse',out.returncode==0,(out.stdout+out.stderr).strip()[:500])
+ out=subprocess.run(['java',str(p)]+[str(f) for f in java],capture_output=True,text=True)
+ report('Java syntax parse',out.returncode==0,(out.stdout+out.stderr).strip()[:500])
 manifest=(root/'app/src/main/AndroidManifest.xml').read_text()
 report('Splash only launcher',manifest.count('android.intent.action.MAIN')==1 and 'name=".SplashActivity"' in manifest)
 report('Internet permission', 'android.permission.INTERNET' in manifest)
@@ -70,14 +67,32 @@ report('Firestore cart subcollection used',all(x in source for x in ('collection
 report('Real time cart listener','addSnapshotListener(' in files.get('CartActivity.java',''))
 report('Cart quantity transaction','runTransaction(' in files.get('CartActivity.java',''))
 report('Atomic order and cart deletion',all(x in files.get('CheckoutActivity.java','') for x in (
- 'WriteBatch', 'batch.set(', 'batch.delete(', 'batch.commit()')))
-report('Checkout field validation',r'03\\d{9}' in files.get('CheckoutActivity.java',''))
+ 'runTransaction(', 'tx.set(', 'tx.delete(')))
+report('Checkout field validation', 'DeliveryAddress.validPhone' in files.get('CheckoutActivity.java','') and '03[0-9]{9}' in files.get('DeliveryAddress.java',''))
 report('Delivery pricing policy',all(x in files.get('ShopMoney.java','') for x in ('5000','200')))
 report('Glide and RecyclerView dependencies',all(x in (root/'app/build.gradle.kts').read_text() for x in (
  'com.github.bumptech.glide:glide', 'androidx.recyclerview:recyclerview')))
 report('Firestore rules match required collections',all(x in (root/'firebase.rules').read_text() for x in (
  '/products/{id}', '/carts/{uid}/items/{itemId}', '/orders/{orderId}')))
 report('Seed contains 8 products',len(json.loads((root/'firebase/products_seed.json').read_text()))>=8)
+report('Profile uses compatible switch', 'androidx.appcompat.widget.SwitchCompat' in (res/'layout/fragment_profile.xml').read_text() and 'SwitchCompat dark' in files.get('SettingsActions.java',''))
+report('Profile contact save does not overwrite address book', 'data.put("city"' not in files.get('ProfileViewModel.java','') and 'data.put("address"' not in files.get('ProfileViewModel.java',''))
+report('Address book and editor registered private', all('android:name=".'+a+'" android:exported="false"' in manifest for a in ('AddressBookActivity','AddressEditorActivity','AddressMapActivity')))
+report('Home delivery requires selected address before submit', all(x in files.get('CheckoutActivity.java','') for x in ('CheckoutPolicy.validHome(address)','CheckoutPolicy.validHome(selectedAddress)','AddressBookData.resolve(profile.getData(),selectedAddress.id)','selectedAddress.sameSnapshot(live)')))
+report('Checkout validates authoritative product stock and price', all(x in files.get('CheckoutActivity.java','') for x in ('tx.get(db.collection("products")','qty>stock','livePrice!=price')))
+report('Map address location explicitly selected', all(x in files.get('AddressMapActivity.java','') for x in ('choosePin','getCurrentLocation','hasPin&&!looking','setResult(RESULT_OK')) and 'AddressBookStore.save' in files['AddressEditorActivity.java'])
+report('Shared full screen address picker',all(x in files['AddressEditorActivity.java'] for x in ('AddressMapActivity.class','pickLocation.launch','AddressPinPolicy.field','AddressBookStore.save')))
+report('Dual map provider selection implemented',all(x in files['StoreMap.java'] for x in ('new MapView(activity)','new org.osmdroid.views.MapView(activity)','open(preferGoogle&&BuildConfig.MAPS_CONFIGURED)','https://tile.openstreetmap.org/')))
+report('OpenStreetMap attribution and identifiable agent',all(x in files['StoreMap.java'] for x in ('openstreetmap.org/copyright','setUserAgentValue','setOsmdroidTileCache')) and '© OpenStreetMap contributors' in (res/'layout/activity_address_map.xml').read_text())
+report('Pickup uses map markers, location and nearest distance',all(x in files['PickupActivity.java'] for x in ('new StoreMap','Location.distanceBetween','PRIORITY_BALANCED_POWER_ACCURACY','points.sort','map.fit','map.pickups')))
+report('SDK versions pinned and legacy build flags removed',all(x in (root/'app/build.gradle.kts').read_text() for x in ('play-services-maps:20.1.0','play-services-location:21.4.0','osmdroid-android:6.1.20','resValues = true')) and not any(x in (root/'gradle.properties').read_text() for x in ('android.newDsl','android.builtInKotlin','android.usesSdkInManifest.disallowed','android.r8.optimizedResourceShrinking','android.defaults.buildfeatures.resvalues')))
+report('Pickup order and bonus notification contract',all(x in files['CheckoutActivity.java'] for x in ('order.put("pickupPoint",stored)','new GeoPoint(point.lat,point.lng)','stored.put("customerName",recipient)','stored.put("customerPhone",contact)')) and 'Ready for pickup at ' in files['OrderNotifier.java'] and 'point.name+" "+point.address' in files['PickupActivity.java'])
+report('Existing user document address book', 'collection("users").document(uid)' in files.get('AddressBookStore.java','') and 'deliveryAddresses' in files.get('AddressBookStore.java',''))
+report('Google maps key kept local', 'rootProject.file("local.properties")' in (root/'app/build.gradle.kts').read_text() and 'local.properties' in (root/'.gitignore').read_text())
+# Regression checks for the actual Android Studio javac failure reported on 4.2.0.
+map_source=files['StoreMap.java']
+report('osmdroid configuration provider interface', bool(re.search(r'\bIConfigurationProvider\s+c\s*=\s*Configuration\.getInstance\(\)',map_source)) and 'import org.osmdroid.config.IConfigurationProvider;' in map_source and not re.search(r'\bConfiguration\s+c\s*=',map_source))
+report('Deprecated dependency constraint option removed', 'android.dependency.excludeLibraryComponentsFromConstraints' not in (root/'gradle.properties').read_text() and 'android.dependency.useConstraints=false' not in (root/'gradle.properties').read_text())
 result={'passed':sum(x['passed'] for x in checks),'total':len(checks),'checks':checks}
 (root/'source-verification-results.json').write_text(json.dumps(result,indent=2))
 print(json.dumps({'passed':result['passed'],'total':result['total']}))

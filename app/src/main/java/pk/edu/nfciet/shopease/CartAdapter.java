@@ -40,7 +40,8 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.Holder> {
         boolean waiting = busy.contains(item.id);
         h.title.setText(item.title == null ? "Product" : item.title);
         h.unitPrice.setText(ShopMoney.rs(item.price) + " each");
-        h.linePrice.setText(ShopMoney.rs(item.price * item.quantity));
+        try{h.linePrice.setText(ShopMoney.rs(CheckoutPolicy.lineTotal(item.price,item.quantity)));}
+        catch(RuntimeException e){h.linePrice.setText("Invalid item");}
         h.quantity.setText(String.valueOf(item.quantity));
         Glide.with(h.image).load(item.imageUrl).centerCrop()
                 .placeholder(R.drawable.bg_product_placeholder).error(R.drawable.bg_product_placeholder).into(h.image);

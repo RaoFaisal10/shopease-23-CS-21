@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="@color/canvas" app:title="Delivery addresses" app:titleTextColor="@color/ink"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="16dp">
+            <TextView android:id="@+id/addressBookTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Where should we deliver?" android:textColor="@color/ink" android:textSize="26sp" android:fontFamily="sans-serif-black"/>
+            <TextView android:id="@+id/addressBookStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="@color/muted" android:textSize="14sp" android:accessibilityLiveRegion="polite"/>
+            <ProgressBar android:id="@+id/addressProgress" android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_gravity="center_horizontal" android:layout_margin="12dp" android:indeterminateTint="@color/brand_orange"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/addressRetry" style="@style/ShopProfileRetry"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Retry"
+                android:textAllCaps="false" android:visibility="gone" android:textColor="@color/link_text"/>
+            <LinearLayout android:id="@+id/addressRows" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp"/>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/surface"
+        android:padding="16dp" android:orientation="vertical">
+        <com.google.android.material.button.MaterialButton android:id="@+id/addAddress" android:layout_width="match_parent"
+            android:layout_height="56dp" android:text="+ Add new address" android:textAllCaps="false"
+            android:textSize="16sp" android:textColor="@color/on_primary_action" app:backgroundTint="@color/primary_action" app:cornerRadius="18dp"/>
+    </LinearLayout>
+</LinearLayout>

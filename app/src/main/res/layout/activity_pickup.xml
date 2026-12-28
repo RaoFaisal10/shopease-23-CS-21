@@ -1,0 +1,34 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="@color/canvas" app:title="Pickup points" app:titleTextColor="@color/ink"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp">
+        <TextView android:id="@+id/pickupStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp"
+            android:text="Loading pickup points…" android:textColor="@color/muted" android:textSize="14sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/findNearest" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Find nearest pickup point" android:textAllCaps="false"
+            android:textColor="@color/on_primary_action" app:backgroundTint="@color/primary_action"/>
+        <TextView android:id="@+id/locationStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/muted" android:textSize="12sp" android:visibility="gone"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/pickupRetry" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Retry" android:textAllCaps="false" android:visibility="gone"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/pickupMap" android:layout_width="match_parent" android:layout_height="240dp"
+        android:layout_marginHorizontal="16dp" android:layout_marginBottom="4dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="16dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/mapProvider" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="40dp"
+            android:gravity="center_vertical" android:textSize="12sp" android:textColor="@color/link_text"/>
+        <TextView android:id="@+id/mapAttribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="© OpenStreetMap contributors" android:textSize="11sp" android:textColor="@color/link_text"/>
+    </LinearLayout>
+    <TextView android:id="@+id/mapStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp" android:paddingVertical="4dp" android:textColor="@color/muted"
+        android:text="Loading map…" android:textSize="12sp"/>
+    <com.google.android.material.textfield.TextInputLayout style="@style/ShopTextField"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
+        android:hint="Search pickup points">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/pickupSearch" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:textColor="@color/ink"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/pickupList" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="16dp" android:clipToPadding="false"/>
+</LinearLayout>

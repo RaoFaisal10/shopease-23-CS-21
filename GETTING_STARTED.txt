@@ -1,19 +1,9 @@
-ShopEase — Assignment 2 Android Studio Project (Java + XML)
+ShopEase 4.2.1 — Assignment 4 native Java/XML
 
-START HERE: ASSIGNMENT2_SETUP.txt
+START HERE: START_HERE.md
 
-This project extends the same ShopEase app from Assignment 1.
-Existing Splash, Login, Sign Up and Firebase client configuration are preserved.
-New screens: product grid, product detail, shopping cart, COD checkout.
-
-App package: pk.edu.nfciet.shopease
-Compiled for Android SDK 36, minimum supported SDK 26.
-App version: 2.0
-
-IMPORTANT: Products must be created in the user's FIRESTORE CONSOLE and
-firebase.rules must be published there. The ZIP cannot remotely mutate the
-owner's Firebase project and does not include a Firebase Admin key.
-
-Includes the original Android Studio Gradle files, full Java/XML app, rules,
-8-item seed data, source verification script, and setup instructions.
-No GitHub push/commit and no production APK were generated in this environment.
+Open the extracted ShopEase folder in Android Studio.
+The original Firebase project, catalog and account integration are preserved.
+Google Maps is preferred with an owner-configured key; OpenStreetMap needs no key.
+The ZIP has no local Git repository and no Maps API key.
+See validation/ASSIGNMENT4_AUDIT.md and validation/DEVICE_CHECKLIST.md.

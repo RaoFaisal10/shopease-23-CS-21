@@ -27,7 +27,10 @@ final class FirebaseProfileStore implements ProfileViewModel.Store {
         try {
             document(uid).get(Source.SERVER).addOnSuccessListener(doc -> {
                 // Do not fabricate an existing profile when the signup document is missing.
-                if (!doc.exists()) { completion.done(null, new IllegalStateException("Profile missing")); return; }
+                if (!doc.exists()) {
+                    FirebaseUser user=FirebaseAuth.getInstance().getCurrentUser();
+                    completion.done(new ProfileViewModel.Fields(user==null?null:user.getDisplayName(),"","",""),null);return;
+                }
                 completion.done(new ProfileViewModel.Fields(text(doc,"name"), text(doc,"phone"),
                         text(doc,"city"), text(doc,"address")), null);
             }).addOnFailureListener(error -> {

@@ -1,0 +1,56 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/canvas">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="@color/canvas" app:title="Add delivery address" app:titleTextColor="@color/ink"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delivery address"
+                android:textColor="@color/ink" android:textSize="25sp" android:fontFamily="sans-serif-black"/>
+            <TextView android:id="@+id/addressMapStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Choose a location on the map to fill your address, or enter it manually." android:textColor="@color/muted"
+                android:textSize="13sp" android:layout_marginTop="5dp" android:layout_marginBottom="10dp" android:accessibilityLiveRegion="polite"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/chooseAddressMap"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="Choose location on map" android:textAllCaps="false"
+                android:textColor="@color/on_primary_action" app:backgroundTint="@color/primary_action" app:cornerRadius="14dp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/manualAddress" style="@style/ShopSettingsButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Clear map pin · use manual address"
+                android:textAllCaps="false" android:textColor="@color/link_text"/>
+            <TextView android:id="@+id/addressPinStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="No pin selected" android:textColor="@color/accent_deep" android:textSize="13sp" android:paddingVertical="8dp"/>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/addressLabelWrap" style="@style/ShopTextField"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Address label (Home, Work…)" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/addressLabelInput" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/ink" android:inputType="textCapWords" android:maxLength="40" android:maxLines="1"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/addressStreetWrap" style="@style/ShopTextField"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="House / flat, street and area *" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/addressStreetInput" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/ink" android:inputType="textPostalAddress|textMultiLine"
+                    android:maxLength="240" android:minLines="2"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/addressCityWrap" style="@style/ShopTextField"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="City *" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/addressCityInput" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/ink" android:inputType="textCapWords" android:maxLength="80" android:maxLines="1"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout style="@style/ShopTextField" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Landmark / delivery instructions (optional)" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/addressLandmarkInput" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/ink" android:inputType="textCapSentences" android:maxLength="160"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <CheckBox android:id="@+id/makeDefaultAddress" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:text="Make this my default delivery address" android:textColor="@color/ink"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Your confirmed address is saved to your private account and copied to orders you place." android:textColor="@color/muted"
+                android:textSize="12sp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/surface" android:padding="16dp">
+        <ProgressBar android:id="@+id/addressSaveProgress" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center_horizontal"
+            android:visibility="gone" android:indeterminateTint="@color/brand_orange"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/confirmAddress" android:layout_width="match_parent" android:layout_height="56dp"
+            android:text="Confirm &amp; save address" android:textAllCaps="false" android:textColor="@color/on_primary_action"
+            app:backgroundTint="@color/primary_action" app:cornerRadius="18dp" android:textSize="16sp"/>
+    </LinearLayout>
+</LinearLayout>

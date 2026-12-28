@@ -1,5 +1,7 @@
-Assignment 2 source status: four shopping screens + models + layouts + rules present.
-Source preflight: use python3 scripts/verify_source.py (Java syntax + XML/resources).
-Android Gradle compilation: not available in this authoring environment (no Android SDK).
-Firebase live test: requires the owner to create 8 Firestore documents and publish rules.
-GitHub: intentionally unchanged. After app testing, push in 5 milestones as instructed.
+Assignment 4 native v4.2.1 source update.
+Source/resource checks: 45/45 passed. JVM assertions: 70 passed.
+Map configuration API signature model: corrected block passes javac; original declaration fails as expected. This is not a full SDK/AAR build.
+Android Gradle compilation: blocked by Gradle network/DNS download failure before compilation; no Android SDK here.
+Firebase seed: 3 pickup documents validated in dry run; no live changes. Existing catalog preserved.
+Google Maps requires the owner-configured restricted key; no-key OpenStreetMap fallback is implemented. Real tiles not device-tested here.
+GitHub and submission PDF: intentionally unchanged until user authorization.

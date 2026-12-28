@@ -1,23 +1,67 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Continue the Assignment 1 profile behavior.
+    function signedIn() { return request.auth != null; }
+    function validContact(name, phone) {
+      return name is string && name.size() >= 2 && name.size() <= 100
+        && phone is string && phone.matches('03[0-9]{9}');
+    }
+    function validAddressFields(a) {
+      return a is map && validContact(a.name, a.phone)
+        && a.street is string && a.street.size() >= 5 && a.street.size() <= 240
+        && a.city is string && a.city.size() >= 2 && a.city.size() <= 80
+        && a.label is string && a.label.size() > 0 && a.label.size() <= 40
+        && a.addressId is string && a.addressId.matches('[A-Za-z0-9_-]{1,100}')
+        && a.landmark is string && a.landmark.size() <= 160
+        && a.mapConfirmed is bool
+        && ((a.mapConfirmed && a.location is latlng) || (!a.mapConfirmed && !('location' in a)));
+    }
+    function matchesModern(a, saved) {
+      return saved is map && a.street == saved.street && a.city == saved.city && a.label == saved.label
+        && a.landmark == saved.landmark && a.mapConfirmed == saved.mapConfirmed
+        && (!a.mapConfirmed || (a.location.latitude() == saved.lat && a.location.longitude() == saved.lng));
+    }
+    function matchesSaved(a) {
+      let profile = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return (a.addressId == 'legacy' && !a.mapConfirmed && a.street == profile.address && a.city == profile.city)
+        || (a.addressId != 'legacy' && 'deliveryAddresses' in profile
+          && a.addressId in profile.deliveryAddresses
+          && matchesModern(a, profile.deliveryAddresses[a.addressId]));
+    }
+    function validPickup(p) {
+      return p is map && p.id is string && p.name is string && p.address is string && p.location is latlng
+        && validContact(p.customerName,p.customerPhone)
+        && exists(/databases/$(database)/documents/pickupPoints/$(p.id));
+    }
+    function validOrder(data) {
+      return data.userId == request.auth.uid && data.items is list && data.items.size() > 0
+        && data.subtotal is int && data.subtotal > 0 && data.deliveryFee is int && data.total is int
+        && data.total == data.subtotal + data.deliveryFee && data.paymentMethod == 'COD' && data.status == 'placed'
+        && (
+          (data.deliveryType == 'home' && !('pickupPoint' in data)
+            && data.deliveryFee == (data.subtotal >= 5000 ? 0 : 200)
+            && validAddressFields(data.address) && matchesSaved(data.address))
+          || (data.deliveryType == 'pickup' && !('address' in data) && data.deliveryFee == 0 && validPickup(data.pickupPoint))
+        );
+    }
+    // Preserve existing users/{uid} and products/carts. Saved addresses are private fields of that same document.
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
-    // Store catalog is created by the project owner in Firebase Console.
+    match /pickupPoints/{id} {
+      allow read: if signedIn(); allow write: if false;
+    }
     match /products/{id} {
-      allow read: if request.auth != null;
-      allow write: if false;
+      allow read: if signedIn(); allow write: if false;
     }
-    // Each signed-in user can access only their own cart documents.
     match /carts/{uid}/items/{itemId} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
-    // Customers create and read their own orders, not someone else's.
+    // Existing historical orders remain readable. New orders must use validated V4.1 checkout.
+    // Update/delete are denied, including retry attempts overwriting a previously committed ID.
     match /orders/{orderId} {
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && validOrder(request.resource.data);
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
     }
   }
 }

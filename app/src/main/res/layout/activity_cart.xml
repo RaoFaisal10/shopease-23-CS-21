@@ -82,6 +82,9 @@
       <TextView android:id="@+id/tvTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rs 0" android:textColor="@color/ink"
          android:fontFamily="sans-serif-black" android:textSize="22sp"/>
     </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshPrices"
+       style="@style/ShopProfileRetry" android:layout_width="match_parent" android:layout_height="wrap_content"
+       android:text="Refresh prices &amp; availability" android:textColor="@color/link_text" android:textAllCaps="false"/>
     <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckout"
        android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="13dp"
        android:text="Continue to checkout" android:textAllCaps="false" android:fontFamily="sans-serif-bold"

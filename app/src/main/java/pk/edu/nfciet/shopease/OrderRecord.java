@@ -10,7 +10,9 @@ import java.util.Map;
 
 /** Read-only order snapshot. Never re-price historical items from the current catalog. */
 final class OrderRecord {
-    final String id, status, payment, name, phone, city, street;
+    final String id, status, payment, name, phone, city, street,addressLabel,landmark;
+    final boolean pickup;
+    final String pickupName,pickupAddress;
     final Long subtotal, delivery, total;
     final Date created;
     final List<Item> items;
@@ -26,7 +28,12 @@ final class OrderRecord {
         status=text(m.get("status")); payment=text(m.get("paymentMethod"));
         subtotal=amount(m.get("subtotal")); delivery=amount(m.get("deliveryFee")); total=amount(m.get("total"));
         Map<?,?> a=m.get("address") instanceof Map ? (Map<?,?>)m.get("address") : Collections.emptyMap();
-        name=text(a.get("name")); phone=text(a.get("phone")); city=text(a.get("city")); street=text(a.get("street"));
+        pickup="pickup".equals(m.get("deliveryType"));
+        Map<?,?> point=m.get("pickupPoint") instanceof Map?(Map<?,?>)m.get("pickupPoint"):Collections.emptyMap();
+        pickupName=text(point.get("name"));pickupAddress=text(point.get("address"));
+        name=pickup?text(point.get("customerName")):text(a.get("name"));
+        phone=pickup?text(point.get("customerPhone")):text(a.get("phone"));
+        city=text(a.get("city")); street=text(a.get("street")); addressLabel=text(a.get("label"));landmark=text(a.get("landmark"));
         List<Item> parsed=new ArrayList<>();
         if(m.get("items") instanceof List) for(Object x:(List<?>)m.get("items"))
             if(x instanceof Map) parsed.add(new Item((Map<?,?>)x));
@@ -69,7 +76,8 @@ final class OrderRecord {
         }
         return b.append("Subtotal: ").append(money(subtotal)).append("\nDelivery: ").append(money(delivery))
             .append("\nTotal: ").append(money(total)).append("\n\nPayment\n").append(paymentLabel())
-            .append("\n\nDelivery information\n").append(visible(name)).append("\n").append(visible(phone))
-            .append("\n").append(visible(street)).append("\n").append(visible(city)).toString();
+            .append(pickup?"\n\nStore pickup\n":"\n\nDelivery information\n").append(visible(name)).append("\n").append(visible(phone))
+            .append("\n").append(visible(pickup?pickupName:street)).append("\n").append(visible(pickup?pickupAddress:city))
+            .append(!pickup&&!addressLabel.isEmpty()?"\n"+addressLabel:"").append(!pickup&&!landmark.isEmpty()?"\nInstructions: "+landmark:"").toString();
     }
 }

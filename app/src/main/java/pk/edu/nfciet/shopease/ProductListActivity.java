@@ -38,7 +38,7 @@ public class ProductListActivity extends AppCompatActivity {
         // on rotation: keep its identity and let Android restore its view state.
         Fragment restored = manager.findFragmentById(R.id.container);
         if (savedInstanceState == null || restored == null) {
-            showTab(R.id.nav_home);
+            showTab(getIntent().getBooleanExtra("openOrders",false)?R.id.nav_orders:R.id.nav_home);
             restored = manager.findFragmentById(R.id.container);
         }
         // Align the selected tab before installing the listener, so restoration is not a new switch.

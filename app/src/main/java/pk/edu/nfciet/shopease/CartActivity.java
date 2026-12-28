@@ -25,6 +25,10 @@ public class CartActivity extends AppCompatActivity {
     private ListenerRegistration listener;
     private CartAdapter adapter;
     private long subtotal;
+    private List<CartItem> displayed=new ArrayList<>();
+    private String owner;
+    private boolean refreshing,active;
+    private View refreshPrices;
     private TextView subtotalView, deliveryView, totalView, deliveryHint, itemCount;
     private View empty, summary, progress, errorPanel;
     private TextView errorTitle, errorBody;
@@ -38,7 +42,7 @@ public class CartActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationIcon(R.drawable.ic_arrow_back);
         toolbar.setNavigationOnClickListener(v -> finish());
-        String uid = FirebaseAuth.getInstance().getUid();
+        String uid = FirebaseAuth.getInstance().getUid(); owner=uid;
         cartRef = db.collection("carts").document(uid).collection("items");
         subtotalView = findViewById(R.id.tvSubtotal);
         deliveryView = findViewById(R.id.tvDelivery);
@@ -54,6 +58,7 @@ public class CartActivity extends AppCompatActivity {
         findViewById(R.id.btnCartRetry).setOnClickListener(v -> startCartListener());
         checkout = findViewById(R.id.btnCheckout);
         checkout.setEnabled(false);
+        refreshPrices=findViewById(R.id.btnRefreshPrices);refreshPrices.setOnClickListener(v->refreshPrices());
         adapter = new CartAdapter(new CartAdapter.Actions() {
             @Override public void changeQuantity(CartItem item, int delta) { updateQuantity(item, delta); }
             @Override public void remove(CartItem item) { removeItem(item); }
@@ -69,12 +74,13 @@ public class CartActivity extends AppCompatActivity {
     }
 
     @Override protected void onStart() {
-        super.onStart();
+        super.onStart();active=true;
         startCartListener();
     }
 
     private void startCartListener() {
-        if (cartRef == null || isFinishing()) return;
+        if (!active || cartRef == null || isFinishing()) return;
+        if(!owner.equals(FirebaseAuth.getInstance().getUid())){AppUi.goAndClear(this,LoginActivity.class);return;}
         if (listener != null) { listener.remove(); listener = null; }
         errorPanel.setVisibility(View.GONE);
         empty.setVisibility(View.GONE);
@@ -82,7 +88,7 @@ public class CartActivity extends AppCompatActivity {
         checkout.setEnabled(false);
         progress.setVisibility(View.VISIBLE);
         listener = cartRef.addSnapshotListener((snap, e) -> {
-            if (isFinishing() || isDestroyed()) return;
+            if (!active || isFinishing() || isDestroyed()) return;
             progress.setVisibility(View.GONE);
             if (e != null || snap == null) {
                 Exception failure = e != null ? e : new IllegalStateException("No cart snapshot returned");
@@ -99,18 +105,23 @@ public class CartActivity extends AppCompatActivity {
                 return;
             }
             errorPanel.setVisibility(View.GONE);
-            List<CartItem> items = snap.toObjects(CartItem.class);
-            adapter.setItems(items);
-            updateTotals(items);
+            try{
+                List<CartItem> items = snap.toObjects(CartItem.class);
+                displayed=new ArrayList<>(items);adapter.setItems(items);updateTotals(items);
+            }catch(RuntimeException error){
+                displayed.clear();adapter.setItems(new ArrayList<>());subtotal=0;summary.setVisibility(View.GONE);checkout.setEnabled(false);
+                errorTitle.setText("Bag unavailable");errorBody.setText("A bag item is invalid. Retry or contact support.");errorPanel.setVisibility(View.VISIBLE);
+            }
         });
     }
     @Override protected void onStop() {
+        active=false;
         if (listener != null) { listener.remove(); listener = null; }
         super.onStop();
     }
 
     private void updateQuantity(CartItem item, int delta) {
-        if (item.id == null) return;
+        if (item.id == null || refreshing || !owner.equals(FirebaseAuth.getInstance().getUid())) return;
         adapter.setBusy(item.id, true);
         DocumentReference itemRef = cartRef.document(item.id);
         DocumentReference productRef = db.collection("products").document(item.id);
@@ -122,7 +133,9 @@ public class CartActivity extends AppCompatActivity {
             if (!current.exists() || now == null || stock == null || now + delta < 1 || now + delta > stock) {
                 throw new FirebaseFirestoreException("Quantity outside available stock", FirebaseFirestoreException.Code.FAILED_PRECONDITION);
             }
-            transaction.update(itemRef, "quantity", now + delta);
+            Long price=product.getLong("price");
+            if(price==null||price<=0)throw new FirebaseFirestoreException("Product price unavailable", FirebaseFirestoreException.Code.FAILED_PRECONDITION);
+            transaction.update(itemRef, "quantity", now + delta,"price",price,"title",product.getString("title"));
             return null;
         }).addOnSuccessListener(this, unused -> adapter.setBusy(item.id, false))
                 .addOnFailureListener(this, error -> {
@@ -131,7 +144,7 @@ public class CartActivity extends AppCompatActivity {
                 });
     }
     private void removeItem(CartItem item) {
-        if (item.id == null) return;
+        if (item.id == null || refreshing || !owner.equals(FirebaseAuth.getInstance().getUid())) return;
         adapter.setBusy(item.id, true);
         cartRef.document(item.id).delete()
                 .addOnSuccessListener(this, unused -> AppUi.message(this, "Removed from bag"))
@@ -141,13 +154,37 @@ public class CartActivity extends AppCompatActivity {
                 });
     }
 
+    private void refreshPrices(){
+        if(refreshing||displayed.isEmpty()||!owner.equals(FirebaseAuth.getInstance().getUid()))return;
+        refreshing=true;refreshPrices.setEnabled(false);checkout.setEnabled(false);
+        List<CartItem> requested=new ArrayList<>(displayed);
+        db.runTransaction(tx->{
+            List<DocumentReference> refs=new ArrayList<>();List<Long> prices=new ArrayList<>();List<String> titles=new ArrayList<>();
+            for(CartItem item:requested){
+                DocumentReference ref=cartRef.document(item.id);com.google.firebase.firestore.DocumentSnapshot cart=tx.get(ref);
+                com.google.firebase.firestore.DocumentSnapshot product=tx.get(db.collection("products").document(item.id));
+                Long qty=CheckoutPolicy.positiveInteger(cart.get("quantity")),stock=CheckoutPolicy.positiveInteger(product.get("stock")),price=CheckoutPolicy.positiveInteger(product.get("price"));
+                if(!cart.exists()||!product.exists()||qty==null||stock==null||price==null||qty>stock)
+                    throw AddressBookStore.failed("Some items are unavailable. Remove them or adjust quantities.");
+                refs.add(ref);prices.add(price);titles.add(DeliveryAddress.text(product.get("title")));
+            }
+            for(int i=0;i<refs.size();i++)tx.update(refs.get(i),"price",prices.get(i),"title",titles.get(i));
+            return null;
+        }).addOnCompleteListener(task->{
+            if(isDestroyed()||isFinishing())return;refreshing=false;refreshPrices.setEnabled(true);
+            if(!owner.equals(FirebaseAuth.getInstance().getUid())){AppUi.goAndClear(this,LoginActivity.class);return;}
+            AppUi.message(this,task.isSuccessful()?"Prices refreshed. Review your bag.":"Could not refresh one or more items. Check quantities or remove unavailable products.");
+            startCartListener();
+        });
+    }
+
     private void updateTotals(List<CartItem> items) {
         subtotal = 0;
         long itemQuantity = 0;
-        for (CartItem item : items) {
-            if (item.price > 0 && item.quantity > 0) subtotal += item.price * item.quantity;
-            itemQuantity += Math.max(0, item.quantity);
-        }
+        boolean valid=true;
+        try{for(CartItem item:items){subtotal=Math.addExact(subtotal,CheckoutPolicy.lineTotal(item.price,item.quantity));
+            itemQuantity=Math.addExact(itemQuantity,item.quantity);}if(subtotal>0)CheckoutPolicy.total(false,subtotal);}
+        catch(RuntimeException error){subtotal=0;valid=false;}
         boolean isEmpty = items.isEmpty();
         empty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
         summary.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
@@ -157,7 +194,9 @@ public class CartActivity extends AppCompatActivity {
         totalView.setText(ShopMoney.rs(subtotal + ShopMoney.delivery(subtotal)));
         deliveryHint.setText(subtotal >= 5000 ? "Free delivery unlocked — lovely choice!"
                 : "Add " + ShopMoney.rs(5000 - subtotal) + " more for free delivery");
-        checkout.setEnabled(!isEmpty && subtotal > 0);
+        checkout.setEnabled(valid&&!isEmpty&&subtotal>0&&!refreshing);
+        if(!valid)itemCount.setText("Invalid item — remove or refresh it before checkout.");
+        refreshPrices.setEnabled(!isEmpty&&!refreshing);
     }
     @Override public boolean onSupportNavigateUp() { finish(); return true; }
 }
