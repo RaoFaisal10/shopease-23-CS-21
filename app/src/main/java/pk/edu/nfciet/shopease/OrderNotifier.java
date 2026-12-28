@@ -60,7 +60,8 @@ public final class OrderNotifier {
     }
 
     /** Best-effort notification; failure or denial must never turn a paid/COD order into a failure. */
-    public static synchronized void show(Context context, String ownerUid, String orderId) {
+    public static void show(Context context, String ownerUid, String orderId) {show(context,ownerUid,orderId,null);}
+    public static synchronized void show(Context context, String ownerUid, String orderId,String pickupName) {
         if (ownerUid == null || orderId == null || orderId.trim().isEmpty()) return;
         try {
             // An order can finish after logout or account switching. Do not notify the next user.
@@ -88,7 +89,7 @@ public final class OrderNotifier {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_order_notification)
                     .setContentTitle(context.getString(R.string.order_notification_title))
-                    .setContentText(context.getString(R.string.order_notification_body))
+                    .setContentText(pickupName==null?context.getString(R.string.order_notification_body):"Ready for pickup at "+pickupName+" in 2 days.")
                     .setContentIntent(tap)
                     .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
                     .setAutoCancel(true)

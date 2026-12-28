@@ -14,6 +14,7 @@ final class PickupAdapter extends RecyclerView.Adapter<PickupAdapter.Holder> {
     interface Actions { void select(PickupPoint point); void directions(PickupPoint point); }
     final List<PickupPoint> rows=new ArrayList<>();
     final Actions actions;
+    String nearestId;
     PickupAdapter(Actions actions){this.actions=actions;}
     void submit(List<PickupPoint> points){rows.clear(); rows.addAll(points); notifyDataSetChanged();}
     @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup parent,int type){
@@ -23,7 +24,7 @@ final class PickupAdapter extends RecyclerView.Adapter<PickupAdapter.Holder> {
         PickupPoint p=rows.get(position);
         h.name.setText(p.name); h.address.setText(p.address);
         h.distance.setVisibility(p.distance>=0?View.VISIBLE:View.GONE);
-        h.distance.setText(p.distance>=0?String.format(Locale.ENGLISH,"%s%.2f km",position==0?"Nearest · ":"",p.distance/1000f):"");
+        h.distance.setText(p.distance>=0?String.format(Locale.ENGLISH,"%s%.2f km",p.id.equals(nearestId)?"Nearest · ":"",p.distance/1000f):"");
         h.directions.setVisibility(View.VISIBLE);
         h.directions.setOnClickListener(v->actions.directions(p));
         h.select.setOnClickListener(v->actions.select(p));

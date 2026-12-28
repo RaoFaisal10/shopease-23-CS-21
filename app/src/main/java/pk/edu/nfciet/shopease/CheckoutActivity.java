@@ -54,7 +54,7 @@ public class CheckoutActivity extends AppCompatActivity {
             if(result.getResultCode()!=RESULT_OK||d==null||!sameSession()||placing)return;
             String id=d.getStringExtra("id"), n=d.getStringExtra("name"), a=d.getStringExtra("address");
             double y=d.getDoubleExtra("lat",Double.NaN),x=d.getDoubleExtra("lng",Double.NaN);
-            if(id==null||id.isBlank()||id.contains("/")||n==null||n.isBlank()||a==null||a.isBlank()||!PickupPoint.validCoordinates(y,x))return;
+            if(id==null||id.trim().isEmpty()||id.contains("/")||n==null||n.trim().isEmpty()||a==null||a.trim().isEmpty()||!PickupPoint.validCoordinates(y,x))return;
             chosen=new PickupPoint(id,n,a,y,x); updateDelivery();
         });
     private boolean loaded;
@@ -74,7 +74,7 @@ public class CheckoutActivity extends AppCompatActivity {
         setContentView(R.layout.activity_checkout);
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationIcon(R.drawable.ic_arrow_back);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        toolbar.setNavigationOnClickListener(v -> {if(!placing)finish();});
         nameWrap = findViewById(R.id.tilName); phoneWrap = findViewById(R.id.tilPhone);
         cityWrap = findViewById(R.id.tilCity); addressWrap = findViewById(R.id.tilAddress);
         name = findViewById(R.id.etName); phone = findViewById(R.id.etPhone);
@@ -149,7 +149,19 @@ public class CheckoutActivity extends AppCompatActivity {
         FirebaseAuth.getInstance().addAuthStateListener(sessionListener);
         if (!profileResolved) loadSavedProfile();
         else profileHint.setText(R.string.checkout_profile_editable);
-        if (!placing) refreshCart();
+        if (!placing) {
+            if(attemptId!=null){
+                String prior=attemptId;
+                db.collection("orders").document(prior).get(Source.SERVER).addOnCompleteListener(this,check->{
+                    if(currentScreen()&&prior.equals(attemptId)&&check.isSuccessful()&&check.getResult().exists()
+                        &&checkoutUid.equals(check.getResult().getString("userId"))){
+                        AppUi.message(this,"Order already placed: "+prior);
+                        AppUi.goAndClear(this,ProductListActivity.class);
+                    }
+                });
+            }
+            refreshCart();
+        }
     }
     @Override protected void onPause() {
         active = false; profileRequest++; cartRequest++;
@@ -173,7 +185,7 @@ public class CheckoutActivity extends AppCompatActivity {
         final long request = ++profileRequest;
         profileHint.setText(R.string.checkout_profile_loading);
         new FirebaseProfileStore().load(checkoutUid, (profile, error) -> {
-            if (request != profileRequest || !currentScreen()) return;
+            if (request != profileRequest || !currentScreen() || placing) return;
             if (error != null || profile == null) {
                 profileHint.setText(R.string.checkout_profile_unavailable);
                 return; // Manual checkout remains available. Retry on next resume.
@@ -308,11 +320,6 @@ public class CheckoutActivity extends AppCompatActivity {
         String confirmedOrderId=orderRef.getId();
         // Transaction revalidates the public pickup document and unchanged cart before any writes.
         db.runTransaction(tx->{
-            DocumentSnapshot existing=tx.get(orderRef);
-            if(existing.exists()){
-                if(!uid.equals(existing.getString("userId")))throw new FirebaseFirestoreException("Order unavailable",FirebaseFirestoreException.Code.PERMISSION_DENIED);
-                return null; // same attempt already committed
-            }
             if(storePickup){
                 PickupPoint current=PickupPoint.from(tx.get(pickupRef));
                 if(current==null)throw new FirebaseFirestoreException("Pickup point unavailable; choose another",FirebaseFirestoreException.Code.FAILED_PRECONDITION);
@@ -328,16 +335,29 @@ public class CheckoutActivity extends AppCompatActivity {
             tx.set(orderRef,order);
             for(DocumentSnapshot doc:expected)tx.delete(doc.getReference());
             return null;
-        }).addOnSuccessListener(unused -> OrderNotifier.show(appContext,uid,confirmedOrderId))
+        }).addOnSuccessListener(unused -> {
+            Object pp=order.get("pickupPoint");
+            String pickupName=pp instanceof Map?(String)((Map<?,?>)pp).get("name"):null;
+            OrderNotifier.show(appContext,uid,confirmedOrderId,pickupName);
+        })
                 .addOnSuccessListener(this, unused -> {
             if (!sameSession()) { leaveChangedSession(); return; }
             AppUi.message(this, "Order placed! ID: " + orderRef.getId());
             AppUi.goAndClear(this, ProductListActivity.class);
         }).addOnFailureListener(this, error -> {
             if (!sameSession()) { leaveChangedSession(); return; }
-            setPlacing(false);
-            AppUi.message(this, error.getLocalizedMessage() == null ? "Order failed. Try again." : error.getLocalizedMessage());
+            // If the response was interrupted after commit, the same ID prevents a second order.
+            orderRef.get(Source.SERVER).addOnCompleteListener(this,check->{
+                if(!sameSession()){leaveChangedSession();return;}
+                if(check.isSuccessful()&&check.getResult().exists()&&uid.equals(check.getResult().getString("userId"))){
+                    AppUi.message(this,"Order already placed: "+confirmedOrderId);
+                    AppUi.goAndClear(this,ProductListActivity.class);return;
+                }
+                setPlacing(false);
+                AppUi.message(this,"Order not confirmed. Check the bag or pickup point and retry.");
+                refreshCart();
+            });
         });
     }
-    @Override public boolean onSupportNavigateUp() { finish(); return true; }
+    @Override public boolean onSupportNavigateUp() { if(!placing)finish(); return true; }
 }

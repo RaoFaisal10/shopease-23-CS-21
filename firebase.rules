@@ -20,9 +20,18 @@ service cloud.firestore {
     }
     // Customers create and read their own orders, not someone else's.
     match /orders/{orderId} {
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow get: if request.auth != null && (!exists(/databases/$(database)/documents/orders/$(orderId)) || resource.data.userId == request.auth.uid);
-      allow list: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid
+        && (!('deliveryType' in request.resource.data)
+            || (request.resource.data.deliveryType == 'home' && 'address' in request.resource.data && !('pickupPoint' in request.resource.data))
+            || (request.resource.data.deliveryType == 'pickup' && request.resource.data.deliveryFee == 0
+                && !('address' in request.resource.data) && request.resource.data.pickupPoint.location is latlng
+                && request.resource.data.pickupPoint.id is string
+                && request.resource.data.pickupPoint.name is string
+                && request.resource.data.pickupPoint.address is string
+                && request.resource.data.pickupPoint.customerName is string
+                && request.resource.data.pickupPoint.customerPhone is string
+                && exists(/databases/$(database)/documents/pickupPoints/$(request.resource.data.pickupPoint.id))));
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
     }
   }
 }

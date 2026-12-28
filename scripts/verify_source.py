@@ -27,7 +27,7 @@ missing=[]
 for f in all_xml:
  data=f.read_text()
  for kind,name in re.findall(r'@(?!(?:android:|\+))(string|color|drawable|layout|style|id)/([a-zA-Z0-9_.]+)',data):
-  if name not in names[kind]:missing.append((f.name,kind,name))
+  if name not in names[kind] and not (kind=="style" and name.startswith(("Widget.MaterialComponents.","TextAppearance.MaterialComponents.","ThemeOverlay.MaterialComponents."))):missing.append((f.name,kind,name))
 report('Android resource references',not missing,f'{len(missing)} missing: {missing[:10]}')
 java=list((root/'app/src/main/java').rglob('*.java'))
 java_source='\n'.join(f.read_text() for f in java)
@@ -70,7 +70,7 @@ report('Firestore cart subcollection used',all(x in source for x in ('collection
 report('Real time cart listener','addSnapshotListener(' in files.get('CartActivity.java',''))
 report('Cart quantity transaction','runTransaction(' in files.get('CartActivity.java',''))
 report('Atomic order and cart deletion',all(x in files.get('CheckoutActivity.java','') for x in (
- 'WriteBatch', 'batch.set(', 'batch.delete(', 'batch.commit()')))
+ 'runTransaction(', 'tx.set(', 'tx.delete(')))
 report('Checkout field validation',r'03\\d{9}' in files.get('CheckoutActivity.java',''))
 report('Delivery pricing policy',all(x in files.get('ShopMoney.java','') for x in ('5000','200')))
 report('Glide and RecyclerView dependencies',all(x in (root/'app/build.gradle.kts').read_text() for x in (

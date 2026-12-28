@@ -7,5 +7,6 @@ public class ShopEaseApp extends Application {
     @Override public void onCreate() {
         super.onCreate();
         SettingsPreferences.applySavedTheme(this);
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags("en"));
     }
 }
